@@ -16,7 +16,8 @@ export const EMPTY_STATE = {
   reactions: {},        // { weekendId: { pid: { emoji: [pid, …] } } } – reakcje pod składami
   raceReactions: {},    // { raceId: { emoji: [pid, …] } } – reakcje pod wynikami konkursu
   raceComments: {},     // { raceId: [{ id, pid, text, at }] } – komentarze pod wynikami
-  games: {},            // { id: gra } – kącik gier (kółko i krzyżyk)
+  dsj: {},              // { dzień: { pid: { st, d, p, k } } } – skok dnia w DSJ2
+  games: {},          // { id: gra } – kącik gier (kółko i krzyżyk)
   skokdle: {},          // { 'RRRR-MM-DD': { pid: { a: próby | 'x', h: próby | 'x' } } } – wyniki codziennej zagadki
   settings: {},
 };

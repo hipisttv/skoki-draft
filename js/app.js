@@ -1,5 +1,6 @@
 import { createStore } from './store.js?v=dev';
 import { leagueId } from '../firebase-config.js?v=dev';
+import { DSJ_HILLS, readResult, readHillK, startDsj } from './dsj.js?v=dev';
 import {
   FIS_POINTS, DEFAULT_BONUS, DEFAULT_CHAMP, DEFAULT_PENALTY, TRIPLE, TEAM, TEAM_SIZE, buildWeekends, isLocked,
   snakeOrder, teams, canPick, lineupFor, validLineup, computeAll, racePoints, longestJump, wcStandings,
@@ -370,7 +371,7 @@ function render(scrollTop = false) {
   }
 
   const [view, arg] = (location.hash.slice(1) || 'ranking').split('/');
-  const views = { ranking, druzyny, kalendarz, race: raceView, puchar, analityka, draft, zawodnicy, zasady, nagrody, admin: adminView, wiecej, zawodnik: profileView, gry, gra: graView };
+  const views = { ranking, druzyny, kalendarz, race: raceView, puchar, analityka, draft, zawodnicy, zasady, nagrody, admin: adminView, wiecej, zawodnik: profileView, gry, gra: graView, skok: skokView };
   const fn = views[view] && (view !== 'admin' || isAdmin()) ? views[view] : ranking;
   const active = view === 'race' ? 'kalendarz' : view === 'zawodnik' ? 'zawodnicy' : views[view] ? view : 'ranking';
   const y = window.scrollY;
@@ -448,7 +449,7 @@ function shell(active, content) {
   <main class="wrap">${content}</main>
   <footer class="foot"><span>Dane: oficjalne wyniki FIS</span><span>Aktualizacja: ${new Date(calendar.updated).toLocaleString('pl-PL', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</span></footer>
   ${skBubble()}
-  <nav class="tabbar">${tabs.map(([k, l, i]) => `<a href="#${k}" class="${active === k || (k === 'wiecej' && ['zawodnicy', 'admin', 'draft', 'zasady', 'nagrody', 'analityka', 'wiecej', 'gry', 'gra'].includes(active)) ? 'active' : ''}">${icon(i)}${l}${(k === 'draft' && myTurn) || (k === 'wiecej' && gameTurns) ? '<span class="dot"></span>' : ''}</a>`).join('')}</nav>`;
+  <nav class="tabbar">${tabs.map(([k, l, i]) => `<a href="#${k}" class="${active === k || (k === 'wiecej' && ['zawodnicy', 'admin', 'draft', 'zasady', 'nagrody', 'analityka', 'wiecej', 'gry', 'gra', 'skok'].includes(active)) ? 'active' : ''}">${icon(i)}${l}${(k === 'draft' && myTurn) || (k === 'wiecej' && gameTurns) ? '<span class="dot"></span>' : ''}</a>`).join('')}</nav>`;
 }
 
 function userMenu() {
@@ -1790,6 +1791,7 @@ function gry() {
           ${solo && solo.status === 'play' ? '<a class="small" href="#gra/solo">Wróć do rozpoczętej gry ›</a>' : ''}</div>
       </div>
     </div>
+    ${skokHero()}
     ${lobbies.length ? `<div class="section"><div class="row"><h2>Twoje zaproszenia</h2></div><div class="card pad0 game-list">${lobbies.map(row).join('')}</div></div>` : ''}
     ${turn.length ? `<div class="section"><div class="row"><h2>Twój ruch</h2><span class="tag acc">${turn.length}</span></div><div class="card pad0 game-list">${turn.map(row).join('')}</div></div>` : ''}
     ${wait.length ? `<div class="section"><div class="row"><h2>Czekasz na rywala</h2></div><div class="card pad0 game-list">${wait.map(row).join('')}</div></div>` : ''}
@@ -1798,6 +1800,134 @@ function gry() {
       <thead><tr><th>Gracz</th><th class="num">Wygrane</th><th class="num">Remisy</th><th class="num">Porażki</th></tr></thead>
       <tbody>${state.participants.map((p) => ({ p, ...score[p.id] })).filter((r) => r.w + r.d + r.l).sort((a, b) => b.w - a.w || a.l - b.l)
         .map((r) => `<tr class="${r.p.id === m?.id ? 'mine' : ''}"><td>${owner(r.p.id)}</td><td class="pts">${r.w}</td><td class="num">${r.d}</td><td class="num">${r.l}</td></tr>`).join('')}</tbody></table></div></div>` : ''}`;
+}
+
+// ================================================================ skok dnia (Deluxe Ski Jump 2)
+
+// Jedna próba dziennie na skoczni dnia w oryginalnym DSJ2 (emulator DOS). Wynik odczytujemy z ekranu gry.
+// state.dsj[dzień][pid] = { st: start próby, d: odległość, p: punkty, k: punkt K }
+const DSJ_EPOCH = '2026-11-28';
+const dsjHill = (day = skDay()) => skPick('dsj', () => DSJ_HILLS, (h) => h.k, 8, day);
+const dsjMine = () => { const m = me(); return m ? state.dsj?.[skDay()]?.[m.id] : null; };
+const dsjFmt = (r) => `${r.d.toFixed(1)} m · ${r.p.toFixed(1)} pkt`;
+const dsjDayRows = (day) => Object.entries(state.dsj?.[day] || {}).filter(([pid, r]) => P(pid) && r.d != null)
+  .map(([pid, r]) => ({ pid, ...r })).sort((a, b) => b.p - a.p || b.d - a.d);
+
+function skokHero() {
+  const h = dsjHill();
+  const r = dsjMine();
+  return `<div class="card game-hero dsj-hero">
+    <div class="gh-text"><div class="eyebrow">Gra 2 · codziennie</div><h2>Skok dnia — Deluxe Ski Jump 2</h2>
+      <p>Oryginalne DSJ2 Jussiego Koskeli w przeglądarce. Każdego dnia inna skocznia, <b>jeden skok na osobę</b>. Wynik trafia do tabeli dnia i rankingu sezonu.</p></div>
+    <div class="gh-modes"><div class="gh-mode"><b>Dziś: ${esc(h.name)} K${h.k}</b>
+      ${r?.d != null ? `<p class="small">Twój skok: <b>${dsjFmt(r)}</b></p>` : r?.st ? '<p class="small muted">Próba przerwana</p>' : ''}
+      <a class="primary btn" href="#skok">${icon('game')}${r?.d != null || r?.st ? 'Tabela dnia' : 'Oddaj skok'}</a></div></div>
+  </div>`;
+}
+
+function skokView() {
+  const m = me();
+  const day = skDay();
+  const h = dsjHill();
+  const r = dsjMine();
+  const rows = dsjDayRows(day);
+  const back = `<a class="back" href="#gry">${icon('back')}Kącik gier</a>`;
+  const season = {};
+  for (const [d, byP] of Object.entries(state.dsj || {})) {
+    if (d < DSJ_EPOCH) continue;
+    const top = dsjDayRows(d)[0];
+    for (const [pid, x] of Object.entries(byP)) {
+      if (!P(pid) || x.d == null) continue;
+      const s = (season[pid] = season[pid] || { pid, p: 0, n: 0, w: 0, best: 0 });
+      s.p += x.p; s.n++; s.best = Math.max(s.best, x.d); if (top?.pid === pid) s.w++;
+    }
+  }
+  const sRows = Object.values(season).sort((a, b) => b.p - a.p);
+  const mineBox = !m ? '<p class="muted">Skok dnia – po zalogowaniu na konto gracza.</p>'
+    : r?.d != null ? `<div class="dsj-res"><span class="muted small">Twój skok dnia</span><b>${r.d.toFixed(1)} m</b><span>${r.p.toFixed(1)} pkt · ${rows.findIndex((x) => x.pid === m.id) + 1}. miejsce</span></div>`
+      : r?.st ? `<div class="dsj-res bad"><b>Próba przerwana</b><span class="small">Skocznia dnia została wczytana, ale skok nie został ukończony. Kolejna szansa jutro.</span></div>`
+        : `<button class="primary big" data-action="dsjPlay">${icon('game')}Skacz!</button>`;
+  return back + `<div class="page-head"><div><h1>Skok dnia</h1><div class="sub">Deluxe Ski Jump 2 · jedna próba dziennie</div></div></div>
+    <div class="card dsj-today">
+      <div class="dsj-hill"><span class="eyebrow">Skocznia dnia</span><b>${esc(h.name)}</b><span class="dsj-k">K${h.k}</span></div>
+      ${mineBox}
+    </div>
+    ${m && !r ? `<div class="card dsj-help"><h3>${icon('info')}Jak oddać skok</h3><ol>
+      <li>Kliknij <b>Skacz!</b> — gra uruchomi się w oknie (pierwsze ładowanie trwa chwilę).</li>
+      <li>W menu gry wybierz <b>Trening</b> i skocznię <b>${esc(h.name)} (K${h.k})</b>.</li>
+      <li><b>Od wczytania tej skoczni masz jedną próbę</b> — liczy się pierwszy skok. Zamknięcie okna w trakcie = próba przerwana.</li>
+      <li>Sterowanie myszą jak w DSJ2: klik — start z belki, klik — wybicie, ruch myszy — lot, klik — lądowanie.</li>
+      <li>Po skoku wynik zapisze się sam (zobaczysz potwierdzenie na górze okna).</li></ol></div>` : ''}
+    <div class="section card pad0"><div class="card-head"><h3>Tabela dnia · ${esc(h.name)} K${h.k}</h3></div>
+      ${rows.length ? `<div class="tablewrap"><table><thead><tr><th class="num">#</th><th>Gracz</th><th class="num">Odległość</th><th class="num">Punkty</th></tr></thead>
+      <tbody>${rows.map((x, i) => `<tr class="${x.pid === m?.id ? 'mine' : ''}"><td class="num">${i + 1}</td><td>${owner(x.pid)}</td><td class="num">${x.d.toFixed(1)} m</td><td class="pts">${x.p.toFixed(1)}</td></tr>`).join('')}</tbody></table></div>`
+        : '<div class="empty small">Nikt jeszcze dziś nie skakał.</div>'}</div>
+    ${sRows.length ? `<div class="section card pad0"><div class="card-head"><h3>Ranking sezonu</h3><span class="muted small">suma punktów ze wszystkich skoków dnia</span></div><div class="tablewrap"><table>
+      <thead><tr><th class="num">#</th><th>Gracz</th><th class="num">Punkty</th><th class="num">Skoki</th><th class="num">Wygrane dni</th><th class="num">Najdłuższy</th></tr></thead>
+      <tbody>${sRows.map((x, i) => `<tr class="${x.pid === m?.id ? 'mine' : ''}"><td class="num">${i + 1}</td><td>${owner(x.pid)}</td><td class="pts">${x.p.toFixed(1)}</td><td class="num">${x.n}</td><td class="num">${x.w}</td><td class="num">${x.best.toFixed(1)} m</td></tr>`).join('')}</tbody></table></div></div>` : ''}
+    <p class="muted xs dsj-credit">Deluxe Ski Jump 2 © Jussi Koskela (Mediamond) — uruchamiane za zgodą autora w emulatorze js-dos. Wynik odczytywany z ekranu gry.</p>`;
+}
+
+// Okno z grą leży poza #root, więc odświeżanie widoku go nie kasuje
+let dsjRun = null;
+function dsjClose() {
+  dsjRun?.game?.stop();
+  dsjRun?.el.remove();
+  dsjRun = null;
+  document.body.classList.remove('sk-lock');
+  render();
+}
+async function dsjPlay() {
+  const m = me();
+  if (!m || dsjRun || dsjMine()) return;
+  const day = skDay();
+  const h = dsjHill(day);
+  const el = document.createElement('div');
+  el.className = 'dsjov';
+  el.innerHTML = `<div class="dsjbar"><b>Skok dnia: ${esc(h.name)} K${h.k}</b><span class="dsjmsg">Ładowanie gry…</span>
+    <button class="ghost" data-dsj="close" aria-label="Zamknij">${icon('x')}</button></div>
+    <div class="dsjscreen"><canvas width="320" height="200"></canvas></div>`;
+  document.body.appendChild(el);
+  document.body.classList.add('sk-lock');
+  const msg = (t, cls = '') => { const s = el.querySelector('.dsjmsg'); s.textContent = t; s.className = `dsjmsg ${cls}`; };
+  const run = (dsjRun = { el, k: null, started: false, done: false, last: null });
+  el.querySelector('[data-dsj=close]').onclick = () => {
+    if (run.started && !run.done && !confirm('Skok nie został ukończony — próba przepadnie. Zamknąć?')) return;
+    dsjClose();
+  };
+  const store1 = (fields) => save((s) => {
+    s.dsj = s.dsj || {};
+    const d = (s.dsj[day] = s.dsj[day] || {});
+    const cur = d[m.id] || {};
+    if (cur.d != null) return s; // wynik już zapisany (np. z innej karty)
+    d[m.id] = { ...cur, ...fields };
+    return s;
+  });
+  const onFrame = (px) => {
+    if (run.done) return;
+    const k = readHillK(px);
+    if (k != null && k !== run.k) {
+      run.k = k;
+      if (k === h.k && !run.started) {
+        run.started = true;
+        msg('Skocznia dnia wczytana — liczy się ten skok!', 'acc');
+        if (!dsjMine()) store1({ st: new Date().toISOString() });
+      } else if (k !== h.k) msg(`To nie skocznia dnia (K${k}) — ten skok się nie liczy. Wybierz ${h.name} K${h.k}.`, 'bad');
+    }
+    const res = readResult(px);
+    const key = res && res.pts != null ? `${res.dist}|${res.pts}` : null;
+    if (key && key === run.last && run.started && run.k === h.k) {
+      run.done = true;
+      msg(`Zapisano: ${res.dist.toFixed(1)} m · ${res.pts.toFixed(1)} pkt`, 'good');
+      store1({ d: res.dist, p: res.pts, k: h.k, t: new Date().toISOString() });
+    }
+    run.last = key;
+  };
+  try {
+    run.game = await startDsj(el.querySelector('canvas'), onFrame);
+    if (dsjRun !== run) { run.game.stop(); return; }
+    msg('Wybierz: Trening → ' + h.name + ` K${h.k}`);
+  } catch (e) { msg('Błąd: ' + (e.message || e), 'bad'); }
 }
 
 function graView(id) {
@@ -2898,6 +3028,7 @@ const actions = {
   copyCode: async (el) => {
     try { await navigator.clipboard.writeText(el.dataset.v); toast('Skopiowano kod', 'ok'); } catch { toast(`Kod: ${el.dataset.v}`); }
   },
+  dsjPlay: () => dsjPlay(),
   tttSolo: (el) => {
     if (!Object.keys(profSummary).length) return toast('Brak danych zawodników – spróbuj za chwilę', 'err');
     const g = Math.random() < 0.5 ? tttBlank('solo', meId(), 'cpu') : tttBlank('solo', 'cpu', meId());
