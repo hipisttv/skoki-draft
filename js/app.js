@@ -1,6 +1,6 @@
 import { createStore } from './store.js?v=dev';
 import { leagueId } from '../firebase-config.js?v=dev';
-import { DSJ_HILLS, readResult, readHillK, startDsj } from './dsj.js?v=dev';
+import { DSJ_HILLS, readResult, readHillK, startDsj, autoHill } from './dsj.js?v=dev';
 import {
   FIS_POINTS, DEFAULT_BONUS, DEFAULT_CHAMP, DEFAULT_PENALTY, TRIPLE, TEAM, TEAM_SIZE, buildWeekends, isLocked,
   snakeOrder, teams, canPick, lineupFor, validLineup, computeAll, racePoints, longestJump, wcStandings,
@@ -1807,7 +1807,8 @@ function gry() {
 // Jedna próba dziennie na skoczni dnia w oryginalnym DSJ2 (emulator DOS). Wynik odczytujemy z ekranu gry.
 // state.dsj[dzień][pid] = { st: start próby, d: odległość, p: punkty, k: punkt K }
 const DSJ_EPOCH = '2026-11-28';
-const dsjHill = (day = skDay()) => skPick('dsj', () => DSJ_HILLS, (h) => h.k, 8, day);
+// od 29.11.2026 losujemy z obu stron listy (32 skocznie), wcześniej tylko z pierwszej
+const dsjHill = (day = skDay()) => skPick('dsj', (d) => DSJ_HILLS.filter((h) => !h.page || d >= '2026-11-29'), (h) => h.k, 8, day);
 const dsjMine = () => { const m = me(); return m ? state.dsj?.[skDay()]?.[m.id] : null; };
 const dsjFmt = (r) => `${r.d.toFixed(1)} m · ${r.p.toFixed(1)} pkt`;
 const dsjDayRows = (day) => Object.entries(state.dsj?.[day] || {}).filter(([pid, r]) => P(pid) && r.d != null)
@@ -1853,11 +1854,10 @@ function skokView() {
       ${mineBox}
     </div>
     ${m && !r ? `<div class="card dsj-help"><h3>${icon('info')}Jak oddać skok</h3><ol>
-      <li>Kliknij <b>Skacz!</b> — gra uruchomi się w oknie (pierwsze ładowanie trwa chwilę).</li>
-      <li>W menu gry wybierz <b>Trening</b> i skocznię <b>${esc(h.name)} (K${h.k})</b>.</li>
-      <li><b>Od wczytania tej skoczni masz jedną próbę</b> — liczy się pierwszy skok. Zamknięcie okna w trakcie = próba przerwana.</li>
-      <li>Sterowanie myszą jak w DSJ2: klik — start z belki, klik — wybicie, ruch myszy — lot, klik — lądowanie.</li>
-      <li>Po skoku wynik zapisze się sam (zobaczysz potwierdzenie na górze okna).</li></ol></div>` : ''}
+      <li>Kliknij <b>Skacz!</b> — gra uruchomi się w oknie i sama wczyta skocznię <b>${esc(h.name)} (K${h.k})</b>.</li>
+      <li><b>Masz jedną próbę</b> — liczy się pierwszy skok. Zamknięcie okna w trakcie = próba przerwana.</li>
+      <li>Sterowanie myszą jak w DSJ2: klik — start z belki, klik — wybicie, ruch myszy — lot, klik — lądowanie (oba przyciski — telemark).</li>
+      <li>Po skoku wynik zapisze się sam, a gra zamknie się po kilku sekundach.</li></ol></div>` : ''}
     <div class="section card pad0"><div class="card-head"><h3>Tabela dnia · ${esc(h.name)} K${h.k}</h3></div>
       ${rows.length ? `<div class="tablewrap"><table><thead><tr><th class="num">#</th><th>Gracz</th><th class="num">Odległość</th><th class="num">Punkty</th></tr></thead>
       <tbody>${rows.map((x, i) => `<tr class="${x.pid === m?.id ? 'mine' : ''}"><td class="num">${i + 1}</td><td>${owner(x.pid)}</td><td class="num">${x.d.toFixed(1)} m</td><td class="pts">${x.p.toFixed(1)}</td></tr>`).join('')}</tbody></table></div>`
@@ -1886,7 +1886,7 @@ async function dsjPlay() {
   el.className = 'dsjov';
   el.innerHTML = `<div class="dsjbar"><b>Skok dnia: ${esc(h.name)} K${h.k}</b><span class="dsjmsg">Ładowanie gry…</span>
     <button class="ghost" data-dsj="close" aria-label="Zamknij">${icon('x')}</button></div>
-    <div class="dsjscreen"><canvas width="320" height="200"></canvas></div>`;
+    <div class="dsjscreen"><div class="dsjcanvas"><canvas width="320" height="200"></canvas><div class="dsjblock"><span>Wczytuję skocznię dnia…</span></div></div></div>`;
   document.body.appendChild(el);
   document.body.classList.add('sk-lock');
   const msg = (t, cls = '') => { const s = el.querySelector('.dsjmsg'); s.textContent = t; s.className = `dsjmsg ${cls}`; };
@@ -1918,15 +1918,25 @@ async function dsjPlay() {
     const key = res && res.pts != null ? `${res.dist}|${res.pts}` : null;
     if (key && key === run.last && run.started && run.k === h.k) {
       run.done = true;
-      msg(`Zapisano: ${res.dist.toFixed(1)} m · ${res.pts.toFixed(1)} pkt`, 'good');
+      msg(`Zapisano: ${res.dist.toFixed(1)} m · ${res.pts.toFixed(1)} pkt — gra zamknie się za chwilę`, 'good');
       store1({ d: res.dist, p: res.pts, k: h.k, t: new Date().toISOString() });
+      setTimeout(() => { if (dsjRun === run) dsjClose(); }, 4000);
     }
     run.last = key;
   };
+  const block = el.querySelector('.dsjblock');
   try {
     run.game = await startDsj(el.querySelector('canvas'), onFrame);
     if (dsjRun !== run) { run.game.stop(); return; }
-    msg('Wybierz: Trening → ' + h.name + ` K${h.k}`);
+    msg('Wczytuję skocznię dnia…');
+    try {
+      await autoHill(run.game, h);
+    } catch (e) {
+      if (dsjRun !== run) return;
+      msg(`Nie udało się samo (${e.message}) — wybierz w grze: Trening → ${h.name} K${h.k}`, 'bad');
+    }
+    // po wczytaniu skoczni oddajemy grę graczowi
+    if (dsjRun === run) block.remove();
   } catch (e) { msg('Błąd: ' + (e.message || e), 'bad'); }
 }
 

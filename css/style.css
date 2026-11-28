@@ -1174,4 +1174,7 @@ button.ttt-cell.pick:hover, button.ttt-cell.pick.sel { background: var(--accent-
 .dsjmsg.bad { color: #f87171; font-weight: 700; }
 .dsjbar button { color: #e5e7eb; border-color: #334155; background: transparent; }
 .dsjscreen { flex: 1; display: grid; place-items: center; min-height: 0; }
-.dsjscreen canvas { width: min(100vw, calc((100vh - 50px) * 1.6)); height: auto; aspect-ratio: 8 / 5; image-rendering: pixelated; background: #000; }
+.dsjscreen canvas { width: min(100vw, calc((100vh - 50px) * 1.6)); height: auto; aspect-ratio: 8 / 5; image-rendering: pixelated; background: #000; cursor: none; display: block; }
+.dsjcanvas { position: relative; }
+.dsjblock { position: absolute; inset: 0; display: grid; place-items: end center; padding-bottom: 6%; background: rgba(0, 0, 0, .15); cursor: progress; }
+.dsjblock span { background: rgba(11, 18, 32, .85); color: #e5e7eb; padding: .5rem 1rem; border-radius: 999px; font-weight: 700; }
