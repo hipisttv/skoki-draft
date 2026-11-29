@@ -1,0 +1,549 @@
+{
+ "raceId": "7803",
+ "date": "2026-11-29",
+ "final": false,
+ "fetched": "2026-11-29T15:32:06+00:00",
+ "hillRecord": {
+  "distance": 150.5,
+  "holders": [
+   {
+    "date": "2022-11-27",
+    "name": "GRANERUD H."
+   }
+  ],
+  "hs": 142
+ },
+ "recordBreakers": [],
+ "results": [
+  {
+   "id": "229566",
+   "name": "EMBACHER Stephan",
+   "nation": "AUT",
+   "rank": 1,
+   "jumps": [
+    138.5,
+    138.0
+   ],
+   "total": 269.4
+  },
+  {
+   "id": "253455",
+   "name": "LANGMO Isak Andreas",
+   "nation": "NOR",
+   "rank": 2,
+   "jumps": [
+    146.0,
+    132.0
+   ],
+   "total": 266.4
+  },
+  {
+   "id": "197640",
+   "name": "HOERL Jan",
+   "nation": "AUT",
+   "rank": 3,
+   "jumps": [
+    137.0,
+    138.0
+   ],
+   "total": 262.4
+  },
+  {
+   "id": "219184",
+   "name": "SUNDAL Kristoffer Eriksen",
+   "nation": "NOR",
+   "rank": 4,
+   "jumps": [
+    134.0,
+    144.0
+   ],
+   "total": 257.7
+  },
+  {
+   "id": "99976",
+   "name": "PASCHKE Pius",
+   "nation": "GER",
+   "rank": 5,
+   "jumps": [
+    142.5,
+    135.5
+   ],
+   "total": 257.2
+  },
+  {
+   "id": "209633",
+   "name": "ORTNER Maximilian",
+   "nation": "AUT",
+   "rank": 6,
+   "jumps": [
+    131.0,
+    142.0
+   ],
+   "total": 256.9
+  },
+  {
+   "id": "174872",
+   "name": "LINDVIK Marius",
+   "nation": "NOR",
+   "rank": 6,
+   "jumps": [
+    129.5,
+    140.5
+   ],
+   "total": 256.9
+  },
+  {
+   "id": "128447",
+   "name": "AIGNER Clemens",
+   "nation": "AUT",
+   "rank": 8,
+   "jumps": [
+    131.0,
+    137.5
+   ],
+   "total": 254.3
+  },
+  {
+   "id": "186516",
+   "name": "PREVC Domen",
+   "nation": "SLO",
+   "rank": 9,
+   "jumps": [
+    140.0,
+    131.0
+   ],
+   "total": 253.6
+  },
+  {
+   "id": "194909",
+   "name": "NIKAIDO Ren",
+   "nation": "JPN",
+   "rank": 10,
+   "jumps": [
+    127.0,
+    136.0
+   ],
+   "total": 248.5
+  },
+  {
+   "id": "196759",
+   "name": "TSCHOFENIG Daniel",
+   "nation": "AUT",
+   "rank": 11,
+   "jumps": [
+    121.0,
+    145.5
+   ],
+   "total": 246.7
+  },
+  {
+   "id": "280175",
+   "name": "LOHER Henry",
+   "nation": "USA",
+   "rank": 12,
+   "jumps": [
+    134.0,
+    136.0
+   ],
+   "total": 244.7
+  },
+  {
+   "id": "182595",
+   "name": "HAUSWIRTH Sandro",
+   "nation": "SUI",
+   "rank": 13,
+   "jumps": [
+    130.0,
+    135.5
+   ],
+   "total": 244.3
+  },
+  {
+   "id": "212387",
+   "name": "FOUBERT Valentin",
+   "nation": "FRA",
+   "rank": 14,
+   "jumps": [
+    128.0,
+    142.0
+   ],
+   "total": 243.0
+  },
+  {
+   "id": "155620",
+   "name": "KOBAYASHI Ryoyu",
+   "nation": "JPN",
+   "rank": 15,
+   "jumps": [
+    134.5,
+    125.5
+   ],
+   "total": 239.8
+  },
+  {
+   "id": "124118",
+   "name": "DESCHWANDEN Gregor",
+   "nation": "SUI",
+   "rank": 16,
+   "jumps": [
+    131.5,
+    129.5
+   ],
+   "total": 238.4
+  },
+  {
+   "id": "162711",
+   "name": "LANISEK Anze",
+   "nation": "SLO",
+   "rank": 17,
+   "jumps": [
+    141.5,
+    121.0
+   ],
+   "total": 236.5
+  },
+  {
+   "id": "160506",
+   "name": "NAKAMURA Naoki",
+   "nation": "JPN",
+   "rank": 18,
+   "jumps": [
+    138.5,
+    123.5
+   ],
+   "total": 236.1
+  },
+  {
+   "id": "182407",
+   "name": "WASEK Pawel",
+   "nation": "POL",
+   "rank": 19,
+   "jumps": [
+    126.5,
+    135.0
+   ],
+   "total": 233.4
+  },
+  {
+   "id": "182547",
+   "name": "AALTO Antti",
+   "nation": "FIN",
+   "rank": 20,
+   "jumps": [
+    126.0,
+    138.5
+   ],
+   "total": 233.3
+  },
+  {
+   "id": "204197",
+   "name": "IMHOF Remo",
+   "nation": "SUI",
+   "rank": 21,
+   "jumps": [
+    132.5,
+    129.0
+   ],
+   "total": 231.1
+  },
+  {
+   "id": "261496",
+   "name": "COLBY Jason",
+   "nation": "USA",
+   "rank": 22,
+   "jumps": [
+    139.5,
+    122.0
+   ],
+   "total": 230.8
+  },
+  {
+   "id": "213180",
+   "name": "VASSILYEV Danil",
+   "nation": "KAZ",
+   "rank": 23,
+   "jumps": [
+    131.5,
+    128.0
+   ],
+   "total": 229.4
+  },
+  {
+   "id": "174244",
+   "name": "WELLINGER Andreas",
+   "nation": "GER",
+   "rank": 24,
+   "jumps": [
+    125.5,
+    128.0
+   ],
+   "total": 216.2
+  },
+  {
+   "id": "128286",
+   "name": "KRAFT Stefan",
+   "nation": "AUT",
+   "rank": 25,
+   "jumps": [
+    123.0,
+    128.0
+   ],
+   "total": 216.0
+  },
+  {
+   "id": "147549",
+   "name": "FORFANG Johann Andre",
+   "nation": "NOR",
+   "rank": 26,
+   "jumps": [
+    125.5,
+    130.5
+   ],
+   "total": 214.0
+  },
+  {
+   "id": "188590",
+   "name": "ZAJC Timi",
+   "nation": "SLO",
+   "rank": 27,
+   "jumps": [
+    128.5,
+    122.0
+   ],
+   "total": 209.0
+  },
+  {
+   "id": "111930",
+   "name": "ZOGRAFSKI Vladimir",
+   "nation": "BUL",
+   "rank": 28,
+   "jumps": [
+    129.0,
+    116.0
+   ],
+   "total": 191.3
+  },
+  {
+   "id": "118113",
+   "name": "KOT Maciej",
+   "nation": "POL",
+   "rank": 29,
+   "jumps": [
+    128.0,
+    110.5
+   ],
+   "total": 187.0
+  },
+  {
+   "id": "237825",
+   "name": "NAKAMURA Yuto",
+   "nation": "JPN",
+   "rank": 30,
+   "jumps": [
+    127.0,
+    101.0
+   ],
+   "total": 159.9
+  },
+  {
+   "id": "201761",
+   "name": "OBLAK Rok",
+   "nation": "SLO",
+   "rank": 31,
+   "jumps": [
+    124.5
+   ],
+   "total": 102.4
+  },
+  {
+   "id": "153777",
+   "name": "PEIER Killian",
+   "nation": "SUI",
+   "rank": 32,
+   "jumps": [
+    124.0
+   ],
+   "total": 101.9
+  },
+  {
+   "id": "196090",
+   "name": "RAIMUND Philipp",
+   "nation": "GER",
+   "rank": 33,
+   "jumps": [
+    124.5
+   ],
+   "total": 101.0
+  },
+  {
+   "id": "239625",
+   "name": "TOMASIAK Kacper",
+   "nation": "POL",
+   "rank": 34,
+   "jumps": [
+    119.5
+   ],
+   "total": 99.0
+  },
+  {
+   "id": "229759",
+   "name": "KESSELI Juri",
+   "nation": "SUI",
+   "rank": 35,
+   "jumps": [
+    122.5
+   ],
+   "total": 98.7
+  },
+  {
+   "id": "180709",
+   "name": "GRANERUD Halvor Egner",
+   "nation": "NOR",
+   "rank": 36,
+   "jumps": [
+    119.0
+   ],
+   "total": 93.9
+  },
+  {
+   "id": "238368",
+   "name": "VAGUL Kaimar",
+   "nation": "EST",
+   "rank": 37,
+   "jumps": [
+    120.0
+   ],
+   "total": 93.8
+  },
+  {
+   "id": "181027",
+   "name": "AIGRO Artti",
+   "nation": "EST",
+   "rank": 38,
+   "jumps": [
+    118.5
+   ],
+   "total": 93.3
+  },
+  {
+   "id": "274243",
+   "name": "FRANTZ Tate",
+   "nation": "USA",
+   "rank": 39,
+   "jumps": [
+    121.0
+   ],
+   "total": 93.0
+  },
+  {
+   "id": "166436",
+   "name": "HOFFMANN Felix",
+   "nation": "GER",
+   "rank": 40,
+   "jumps": [
+    117.5
+   ],
+   "total": 92.0
+  },
+  {
+   "id": "149215",
+   "name": "SATO Yukiya",
+   "nation": "JPN",
+   "rank": 41,
+   "jumps": [
+    118.5
+   ],
+   "total": 91.8
+  },
+  {
+   "id": "239041",
+   "name": "KAPUSTIK Hektor",
+   "nation": "SVK",
+   "rank": 42,
+   "jumps": [
+    110.0
+   ],
+   "total": 71.8
+  },
+  {
+   "id": "212416",
+   "name": "KUISMA Tomas",
+   "nation": "FIN",
+   "rank": 43,
+   "jumps": [
+    107.5
+   ],
+   "total": 69.5
+  },
+  {
+   "id": "237724",
+   "name": "SONG Qiwu",
+   "nation": "CHN",
+   "rank": 44,
+   "jumps": [
+    107.5
+   ],
+   "total": 67.4
+  },
+  {
+   "id": "104161",
+   "name": "KOUDELKA Roman",
+   "nation": "CZE",
+   "rank": 45,
+   "jumps": [
+    108.5
+   ],
+   "total": 66.4
+  },
+  {
+   "id": "195981",
+   "name": "BRESADOLA Giovanni",
+   "nation": "ITA",
+   "rank": 46,
+   "jumps": [
+    110.0
+   ],
+   "total": 66.3
+  },
+  {
+   "id": "173399",
+   "name": "BICKNER Kevin",
+   "nation": "USA",
+   "rank": 47,
+   "jumps": [
+    106.0
+   ],
+   "total": 61.9
+  },
+  {
+   "id": "212624",
+   "name": "VALTO Kasperi",
+   "nation": "FIN",
+   "rank": 48,
+   "jumps": [
+    101.0
+   ],
+   "total": 57.1
+  },
+  {
+   "id": "149455",
+   "name": "WOLNY Jakub",
+   "nation": "POL",
+   "rank": 49,
+   "jumps": [
+    101.0
+   ],
+   "total": 55.2
+  },
+  {
+   "id": "229687",
+   "name": "JONIAK Klemens",
+   "nation": "POL",
+   "rank": 50,
+   "jumps": [
+    84.5
+   ],
+   "total": 28.4
+  }
+ ]
+}
