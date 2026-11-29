@@ -1,8 +1,8 @@
 {
  "raceId": "7801",
  "date": "2026-11-27",
- "final": false,
- "fetched": "2026-11-28T23:46:30+00:00",
+ "final": true,
+ "fetched": "2026-11-29T00:02:22+00:00",
  "hillRecord": {
   "distance": 150.5,
   "holders": [
