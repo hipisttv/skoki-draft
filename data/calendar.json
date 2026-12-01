@@ -1,6 +1,6 @@
 {
  "season": 2027,
- "updated": "2026-12-01T00:02:21+00:00",
+ "updated": "2026-12-01T20:46:42+00:00",
  "events": [
   {
    "id": "63024",
@@ -1114,7 +1114,7 @@
     {
      "id": "7877",
      "date": "2027-02-11",
-     "time": null,
+     "time": "14:45",
      "codex": "0351",
      "discipline": "Individual Large Hill Qualification",
      "category": "QUA",
@@ -1125,7 +1125,7 @@
     {
      "id": "7878",
      "date": "2027-02-11",
-     "time": null,
+     "time": "16:15",
      "codex": "0352",
      "discipline": "Individual Large Hill",
      "category": "WC",
@@ -1134,9 +1134,21 @@
      "cancelled": false
     },
     {
+     "id": "p63041-2027-02-12-W",
+     "date": "2027-02-12",
+     "time": "14:20",
+     "codex": "",
+     "discipline": "Individual Large Hill Qualification",
+     "category": "QUA",
+     "gender": "W",
+     "team": false,
+     "cancelled": false,
+     "fromProgram": true
+    },
+    {
      "id": "7879",
      "date": "2027-02-12",
-     "time": null,
+     "time": "15:50",
      "codex": "0048",
      "discipline": "Individual Large Hill",
      "category": "WC",
@@ -1147,7 +1159,7 @@
     {
      "id": "7880",
      "date": "2027-02-14",
-     "time": null,
+     "time": "16:15",
      "codex": "0049",
      "discipline": "Individual Large Hill Qualification",
      "category": "QUA",
@@ -1158,7 +1170,7 @@
     {
      "id": "7882",
      "date": "2027-02-14",
-     "time": null,
+     "time": "17:45",
      "codex": "0051",
      "discipline": "Individual Large Hill",
      "category": "WC",
