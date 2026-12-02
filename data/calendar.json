@@ -1,6 +1,6 @@
 {
  "season": 2027,
- "updated": "2026-12-02T00:02:18+00:00",
+ "updated": "2026-12-02T13:46:37+00:00",
  "events": [
   {
    "id": "63024",
@@ -1134,16 +1134,15 @@
      "cancelled": false
     },
     {
-     "id": "p63041-2027-02-12-W",
+     "id": "8046",
      "date": "2027-02-12",
      "time": "14:20",
-     "codex": "",
+     "codex": "0085",
      "discipline": "Individual Large Hill Qualification",
      "category": "QUA",
      "gender": "W",
      "team": false,
-     "cancelled": false,
-     "fromProgram": true
+     "cancelled": false
     },
     {
      "id": "7879",
