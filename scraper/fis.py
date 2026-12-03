@@ -25,7 +25,8 @@ import urllib.error
 import urllib.request
 
 BASE = "https://www.fis-ski.com/DB"
-UA = "Mozilla/5.0 (skoki-draft scraper)"
+# podpis bota: nazwa projektu + adres (FIS od 3.12.2026 odrzuca podpis „Mozilla/5.0 … scraper”)
+UA = "skoki-draft/1.0 (+https://github.com/hipisttv/skoki-draft)"
 MONTHS = {m: i + 1 for i, m in enumerate("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split())}
 
 
