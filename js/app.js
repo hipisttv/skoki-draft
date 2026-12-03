@@ -195,12 +195,22 @@ async function loadData() {
 // Ostatnie sprawdzenie FIS przez bota (GitHub Actions) – bot publikuje stronę tylko przy zmianach,
 // więc czas sprawdzenia bierzemy z publicznego API GitHuba (limit 60 zapytań/h – pytamy co 3 min).
 let lastCheck = null;
+let lastRunId = null;
+let fisDown = false;
 async function fetchLastCheck() {
   try {
     const r = await fetch('https://api.github.com/repos/hipisttv/skoki-draft/actions/workflows/fis.yml/runs?per_page=5&status=success');
     if (!r.ok) return;
     const run = (await r.json()).workflow_runs?.find((x) => x.event !== 'push');
     if (run) lastCheck = new Date(run.updated_at);
+    // czy w tym uruchomieniu FIS nie odpowiadał (krok „FIS niedostępny”) – sprawdzamy raz na uruchomienie
+    if (run && run.id !== lastRunId) {
+      const j = await fetch(run.jobs_url);
+      if (j.ok) {
+        lastRunId = run.id;
+        fisDown = (await j.json()).jobs?.some((job) => job.steps?.some((st) => st.name === 'FIS niedostępny' && st.conclusion === 'success')) || false;
+      }
+    }
   } catch { /* bez sieci / limit – zostaje poprzednia wartość */ }
   updateSyncBar();
 }
@@ -216,10 +226,11 @@ const clock = (d) => d.toLocaleString('pl-PL', { day: 'numeric', month: 'short',
 function syncBar() {
   if (!calendar) return '';
   const changed = new Date(calendar.updated);
-  const stale = lastCheck && Date.now() - lastCheck > 90 * 60000;
+  const stale = fisDown || (lastCheck && Date.now() - lastCheck > 90 * 60000);
   return `<div class="syncbar ${stale ? 'stale' : ''}" id="syncbar" title="Bot sprawdza FIS co ok. 15 minut. Strona sama dociąga nowe dane co 3 minuty.">
     <span class="sync-dot"></span>
-    <span>Dane FIS sprawdzone: <b>${lastCheck ? `${agoLabel(lastCheck)}` : '…'}</b>${lastCheck ? ` <span class="muted">(${clock(lastCheck)})</span>` : ''}</span>
+    ${fisDown ? `<span><b>FIS chwilowo nie odpowiada</b> — bot próbuje co ok. 15 min${lastCheck ? ` <span class="muted">(ostatnia próba ${clock(lastCheck)})</span>` : ''}</span>`
+    : `<span>Dane FIS sprawdzone: <b>${lastCheck ? `${agoLabel(lastCheck)}` : '…'}</b>${lastCheck ? ` <span class="muted">(${clock(lastCheck)})</span>` : ''}</span>`}
     <span class="sync-sep">·</span><span>ostatnia zmiana danych: <b>${clock(changed)}</b></span></div>`;
 }
 // aktualizacja samego paska (bez przerysowania całej strony)
@@ -1814,6 +1825,9 @@ const dsjFmt = (r) => `${r.d.toFixed(1)} m · ${r.p.toFixed(1)} pkt`;
 const dsjDayRows = (day) => Object.entries(state.dsj?.[day] || {}).filter(([pid, r]) => P(pid) && r.d != null)
   .map(([pid, r]) => ({ pid, ...r })).sort((a, b) => b.p - a.p || b.d - a.d);
 
+// Telefony i tablety (bez myszy) – gra nie do przejścia palcem
+const dsjDesktop = () => matchMedia('(any-pointer: fine)').matches && matchMedia('(any-hover: hover)').matches;
+
 function skokHero() {
   const h = dsjHill();
   const r = dsjMine();
@@ -1822,7 +1836,8 @@ function skokHero() {
       <p>Oryginalne DSJ2 Jussiego Koskeli w przeglądarce. Każdego dnia inna skocznia, <b>jeden skok na osobę</b>. Wynik trafia do tabeli dnia i rankingu sezonu.</p></div>
     <div class="gh-modes"><div class="gh-mode"><b>Dziś: ${esc(h.name)} K${h.k}</b>
       ${r?.d != null ? `<p class="small">Twój skok: <b>${dsjFmt(r)}</b></p>` : r?.st ? '<p class="small muted">Próba przerwana</p>' : ''}
-      <a class="primary btn" href="#skok">${icon('game')}${r?.d != null || r?.st ? 'Tabela dnia' : 'Oddaj skok'}</a></div></div>
+      <a class="primary btn" href="#skok">${icon('game')}${r?.d != null || r?.st || !dsjDesktop() ? 'Tabela dnia' : 'Oddaj skok'}</a>
+      ${!dsjDesktop() && !(r?.d != null || r?.st) ? '<p class="muted xs">Skakać można tylko na komputerze z myszką.</p>' : ''}</div></div>
   </div>`;
 }
 
@@ -1847,13 +1862,14 @@ function skokView() {
   const mineBox = !m ? '<p class="muted">Skok dnia – po zalogowaniu na konto gracza.</p>'
     : r?.d != null ? `<div class="dsj-res"><span class="muted small">Twój skok dnia</span><b>${r.d.toFixed(1)} m</b><span>${r.p.toFixed(1)} pkt · ${rows.findIndex((x) => x.pid === m.id) + 1}. miejsce</span></div>`
       : r?.st ? `<div class="dsj-res bad"><b>Próba przerwana</b><span class="small">Skocznia dnia została wczytana, ale skok nie został ukończony. Kolejna szansa jutro.</span></div>`
-        : `<button class="primary big" data-action="dsjPlay">${icon('game')}Skacz!</button>`;
+        : !dsjDesktop() ? `<div class="dsj-res bad"><b>Tylko na komputerze</b><span class="small">DSJ2 steruje się myszką — Skok dnia odpalisz na komputerze. Tu możesz zobaczyć tabelę.</span></div>`
+          : `<button class="primary big" data-action="dsjPlay">${icon('game')}Skacz!</button>`;
   return back + `<div class="page-head"><div><h1>Skok dnia</h1><div class="sub">Deluxe Ski Jump 2 · jedna próba dziennie</div></div></div>
     <div class="card dsj-today">
       <div class="dsj-hill"><span class="eyebrow">Skocznia dnia</span><b>${esc(h.name)}</b><span class="dsj-k">K${h.k}</span></div>
       ${mineBox}
     </div>
-    ${m && !r ? `<div class="card dsj-help"><h3>${icon('info')}Jak oddać skok</h3><ol>
+    ${m && !r && dsjDesktop() ? `<div class="card dsj-help"><h3>${icon('info')}Jak oddać skok</h3><ol>
       <li>Kliknij <b>Skacz!</b> — gra uruchomi się w oknie i sama wczyta skocznię <b>${esc(h.name)} (K${h.k})</b>.</li>
       <li><b>Masz jedną próbę</b> — liczy się pierwszy skok. Zamknięcie okna w trakcie = próba przerwana.</li>
       <li>Sterowanie myszą jak w DSJ2: klik — start z belki, klik — wybicie, ruch myszy — lot, klik — lądowanie (oba przyciski — telemark).</li>
@@ -1879,7 +1895,7 @@ function dsjClose() {
 }
 async function dsjPlay() {
   const m = me();
-  if (!m || dsjRun || dsjMine()) return;
+  if (!m || dsjRun || dsjMine() || !dsjDesktop()) return;
   const day = skDay();
   const h = dsjHill(day);
   const el = document.createElement('div');

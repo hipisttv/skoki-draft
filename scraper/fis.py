@@ -21,6 +21,7 @@ import re
 import sys
 import time
 import unicodedata
+import urllib.error
 import urllib.request
 
 BASE = "https://www.fis-ski.com/DB"
@@ -956,5 +957,13 @@ def main():
     print("Gotowe.")
 
 
+# Kod wyjścia, gdy serwer FIS nie odpowiada (503, 403, przekroczony czas) – workflow pomija wtedy
+# uruchomienie bez błędu (i bez maila z GitHuba). Prawdziwe błędy w kodzie dalej kończą się błędem.
+FIS_DOWN = 75
+
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+        print(f"FIS niedostępny: {e}", file=sys.stderr)
+        sys.exit(FIS_DOWN)

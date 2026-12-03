@@ -140,11 +140,13 @@ const loadScript = () => loaded || (loaded = new Promise((ok, bad) => {
 }));
 
 // Uruchamia grę w podanym canvasie; onFrame(imageData) wywoływane co 250 ms
-export async function startDsj(canvas, onFrame) {
+const ZIP = new URL('../games/dsj2/dsj2.zip', import.meta.url).href;
+export async function startDsj(canvas, onFrame, opt = {}) {
   await loadScript();
-  const conf = '[sdl]\nautolock=false\n[cpu]\ncore=dynamic\ncputype=auto\ncycles=max\n[render]\nframeskip=0\n[mixer]\nrate=22050\n[sblaster]\nsbtype=sb16\n';
+  const { cycles = 'max', core = 'dynamic', extra = '' } = opt;
+  const conf = `[sdl]\nautolock=false\n[cpu]\ncore=${core}\ncputype=auto\ncycles=${cycles}\n[render]\nframeskip=0\n[mixer]\nrate=22050\n[sblaster]\nsbtype=sb16\n${extra.replace(/;/g, '\n')}\n`;
   canvas.addEventListener('contextmenu', (e) => e.preventDefault());
-  const ci = await window.Dos(canvas, { wdosboxUrl: WDOSBOX, cycles: 'max' }).ready((fs, main) => fs.extract('games/dsj2/dsj2.zip').then(() => {
+  const ci = await window.Dos(canvas, { wdosboxUrl: WDOSBOX, cycles }).ready((fs, main) => fs.extract(ZIP).then(() => {
     fs.createFile('dosbox.conf', conf);
     return main(['-conf', 'dosbox.conf', '-c', 'DSJ.EXE']);
   }));

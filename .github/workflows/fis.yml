@@ -41,16 +41,29 @@ jobs:
         run: pip install pypdf
 
       - name: Pobierz dane z FIS
+        id: fis
         if: github.event_name != 'push'
         run: |
-          if [ "${{ inputs.athletes }}" = "true" ] || [ ! -f data/athletes.json ]; then
-            python scraper/fis.py
-          else
-            python scraper/fis.py --skip-athletes
+          args="--skip-athletes"
+          if [ "${{ inputs.athletes }}" = "true" ] || [ ! -f data/athletes.json ]; then args=""; fi
+          code=0
+          python scraper/fis.py $args || code=$?
+          # 75 = serwer FIS nie odpowiada: pomijamy to uruchomienie bez błędu (kolejne za ~15 min)
+          if [ "$code" = "75" ]; then
+            echo "::warning title=FIS niedostępny::Serwer FIS nie odpowiada – uruchomienie pominięte"
+            git checkout -- data && git clean -fdq data
+            echo "down=true" >> "$GITHUB_OUTPUT"
+            exit 0
           fi
+          [ "$code" = "0" ] || exit "$code"
           python scraper/hills.py || echo "zdjęcia skoczni pominięte"
           # profile zawodników: każdy odświeżany raz w tygodniu, najwyżej 15 na uruchomienie
           python scraper/profiles.py --max 15 || echo "profile pominięte"
+
+      # strona sprawdza ten krok przez API GitHuba i pokazuje w pasku, że FIS nie odpowiada
+      - name: FIS niedostępny
+        if: steps.fis.outputs.down == 'true'
+        run: echo "FIS nie odpowiada – brak nowych danych"
 
       - name: Zapisz zmiany w repozytorium
         id: save
