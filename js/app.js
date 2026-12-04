@@ -226,10 +226,10 @@ const clock = (d) => d.toLocaleString('pl-PL', { day: 'numeric', month: 'short',
 function syncBar() {
   if (!calendar) return '';
   const changed = new Date(calendar.updated);
-  const stale = fisDown || (lastCheck && Date.now() - lastCheck > 90 * 60000);
-  return `<div class="syncbar ${stale ? 'stale' : ''}" id="syncbar" title="Bot sprawdza FIS co ok. 15 minut. Strona sama dociąga nowe dane co 3 minuty.">
+  const stale = lastCheck && Date.now() - lastCheck > 90 * 60000;
+  return `<div class="syncbar ${stale ? 'stale' : ''}" id="syncbar" title="Bot sprawdza wyniki co ok. 15 minut. Strona sama dociąga nowe dane co 3 minuty.">
     <span class="sync-dot"></span>
-    ${fisDown ? `<span><b>FIS chwilowo nie odpowiada</b> — bot próbuje co ok. 15 min${lastCheck ? ` <span class="muted">(ostatnia próba ${clock(lastCheck)})</span>` : ''}</span>`
+    ${fisDown ? `<span>Wyniki z <b>Berkutschi</b> (FIS blokuje bota) sprawdzone: <b>${lastCheck ? agoLabel(lastCheck) : '…'}</b>${lastCheck ? ` <span class="muted">(${clock(lastCheck)})</span>` : ''}</span>`
     : `<span>Dane FIS sprawdzone: <b>${lastCheck ? `${agoLabel(lastCheck)}` : '…'}</b>${lastCheck ? ` <span class="muted">(${clock(lastCheck)})</span>` : ''}</span>`}
     <span class="sync-sep">·</span><span>ostatnia zmiana danych: <b>${clock(changed)}</b></span></div>`;
 }

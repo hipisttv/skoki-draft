@@ -38,7 +38,8 @@ def fetch(url, retries=3):
             with urllib.request.urlopen(req, timeout=60) as r:
                 return r.read().decode("utf-8", errors="replace")
         except Exception as e:  # noqa: BLE001
-            if attempt == retries - 1:
+            # 403 = FIS blokuje bota – ponawianie tylko by drażniło serwer
+            if attempt == retries - 1 or getattr(e, "code", None) == 403:
                 raise
             print(f"  retry {url}: {e}", file=sys.stderr)
             time.sleep(10 * (attempt + 1))
@@ -812,7 +813,8 @@ def build_results(race, outdir):
     if os.path.exists(path):
         with open(path, encoding="utf-8") as f:
             old = json.load(f)
-        if old.get("final") and "hillRecord" in old:
+        # wyniki z Berkutschi (zapasowe źródło) zawsze zastępujemy danymi FIS
+        if old.get("final") and "hillRecord" in old and old.get("source") != "berkutschi":
             return old
     h = fetch(f"{BASE}/general/results.html?sectorcode=JP&raceid={race['id']}")
     rows = parse_results(h)

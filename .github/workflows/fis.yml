@@ -12,6 +12,10 @@ on:
         description: "Odśwież też listę zawodników (tylko przed draftem!)"
         type: boolean
         default: false
+      fis:
+        description: "Spróbuj pobrać dane z FIS teraz (zwykle co 6 godzin)"
+        type: boolean
+        default: false
   push:
     branches: [main]
 
@@ -46,13 +50,22 @@ jobs:
         run: |
           args="--skip-athletes"
           if [ "${{ inputs.athletes }}" = "true" ] || [ ! -f data/athletes.json ]; then args=""; fi
-          code=0
-          python scraper/fis.py $args || code=$?
-          # 75 = serwer FIS nie odpowiada: pomijamy to uruchomienie bez błędu (kolejne za ~15 min)
+          # FIS blokuje bota (403) – pytamy go tylko co 6 godzin (pierwsze uruchomienie po 0/6/12/18 UTC)
+          # albo na żądanie; w pozostałych uruchomieniach wyniki bierzemy z Berkutschi
+          h=$((10#$(date -u +%H))); m=$((10#$(date -u +%M)))
+          if [ "${{ inputs.fis }}" != "true" ] && [ "${{ inputs.athletes }}" != "true" ] && { [ $((h % 6)) != 0 ] || [ "$m" -ge 15 ]; }; then
+            code=75
+            echo "FIS pominięty (próba co 6 godzin)"
+          else
+            code=0
+            python scraper/fis.py $args || code=$?
+          fi
+          # 75 = serwer FIS nie odpowiada / pominięty: wyniki z Berkutschi, bez błędu
           if [ "$code" = "75" ]; then
-            echo "::warning title=FIS niedostępny::Serwer FIS nie odpowiada – uruchomienie pominięte"
+            echo "::notice title=Wyniki z Berkutschi::FIS niedostępny – wyniki pobrane z Berkutschi"
             git checkout -- data && git clean -fdq data
             echo "down=true" >> "$GITHUB_OUTPUT"
+            python scraper/berkutschi.py || echo "::warning title=Berkutschi::Nie udało się pobrać wyników z Berkutschi"
             exit 0
           fi
           [ "$code" = "0" ] || exit "$code"
@@ -63,7 +76,7 @@ jobs:
       # strona sprawdza ten krok przez API GitHuba i pokazuje w pasku, że FIS nie odpowiada
       - name: FIS niedostępny
         if: steps.fis.outputs.down == 'true'
-        run: echo "FIS nie odpowiada – brak nowych danych"
+        run: echo "FIS nie odpowiada – wyniki z Berkutschi"
 
       - name: Zapisz zmiany w repozytorium
         id: save
