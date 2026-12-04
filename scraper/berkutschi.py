@@ -229,6 +229,12 @@ def main():
             data["hillRecord"] = None
             data["recordBreakers"] = []
         data["results"] = results
+        old = load(race)
+        # bez zmian w wynikach nie nadpisujemy pliku (inaczej co 15 min commit z samym znacznikiem czasu)
+        if old and old.get("results") == results and old.get("final") == data["final"]:
+            race["hasResults"] = True
+            print(f"  {race['date']} {ev['place']} {race['category']} {race['gender']}: bez zmian")
+            return
         save(data, os.path.join(out, "results", f"{race['id']}.json"))
         race["hasResults"] = True
         print(f"  {race['date']} {ev['place']} {race['category']} {race['gender']}: {len(results)} zawodników ({ok_msg})")
