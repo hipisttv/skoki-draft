@@ -1,0 +1,481 @@
+{
+ "raceId": "7821",
+ "date": "2026-12-04",
+ "final": false,
+ "source": "berkutschi",
+ "fetched": "2026-12-04T19:06:27+00:00",
+ "hillRecord": null,
+ "recordBreakers": [],
+ "results": [
+  {
+   "id": "222153",
+   "name": "PREVC Nika",
+   "nation": "SLO",
+   "rank": 1,
+   "jumps": [
+    129.0
+   ],
+   "total": 139.7
+  },
+  {
+   "id": "234928",
+   "name": "HANSEN Gyda Westvold",
+   "nation": "NOR",
+   "rank": 2,
+   "jumps": [
+    127.5
+   ],
+   "total": 136.1
+  },
+  {
+   "id": "201394",
+   "name": "WESTMAN Frida",
+   "nation": "SWE",
+   "rank": 3,
+   "jumps": [
+    128.0
+   ],
+   "total": 132.3
+  },
+  {
+   "id": "180411",
+   "name": "STROEM Anna Odine",
+   "nation": "NOR",
+   "rank": 4,
+   "jumps": [
+    121.0
+   ],
+   "total": 128.2
+  },
+  {
+   "id": "227274",
+   "name": "KVANDAL Eirin Maria",
+   "nation": "NOR",
+   "rank": 5,
+   "jumps": [
+    121.0
+   ],
+   "total": 126.1
+  },
+  {
+   "id": "134975",
+   "name": "ITO Yuki",
+   "nation": "JPN",
+   "rank": 6,
+   "jumps": [
+    124.5
+   ],
+   "total": 124.4
+  },
+  {
+   "id": "270906",
+   "name": "MIDTSKOGEN Ingvild Synnoeve",
+   "nation": "NOR",
+   "rank": 7,
+   "jumps": [
+    120.0
+   ],
+   "total": 124.3
+  },
+  {
+   "id": "223150",
+   "name": "TRAASERUD Heidi Dyhre",
+   "nation": "NOR",
+   "rank": 8,
+   "jumps": [
+    123.5
+   ],
+   "total": 120.1
+  },
+  {
+   "id": "237730",
+   "name": "ZENG Ping",
+   "nation": "CHN",
+   "rank": 9,
+   "jumps": [
+    126.0
+   ],
+   "total": 120.0
+  },
+  {
+   "id": "174083",
+   "name": "MARUYAMA Nozomi",
+   "nation": "JPN",
+   "rank": 10,
+   "jumps": [
+    121.5
+   ],
+   "total": 119.5
+  },
+  {
+   "id": "183861",
+   "name": "REISCH Agnes",
+   "nation": "GER",
+   "rank": 11,
+   "jumps": [
+    119.0
+   ],
+   "total": 115.0
+  },
+  {
+   "id": "189072",
+   "name": "FETTNER Lisa",
+   "nation": "AUT",
+   "rank": 12,
+   "jumps": [
+    115.0
+   ],
+   "total": 114.3
+  },
+  {
+   "id": "185807",
+   "name": "VODAN Nika",
+   "nation": "SLO",
+   "rank": 13,
+   "jumps": [
+    117.5
+   ],
+   "total": 114.0
+  },
+  {
+   "id": "161100",
+   "name": "RAUTIONAHO Jenny",
+   "nation": "FIN",
+   "rank": 14,
+   "jumps": [
+    123.0
+   ],
+   "total": 111.9
+  },
+  {
+   "id": "203125",
+   "name": "STRATE Abigail",
+   "nation": "CAN",
+   "rank": 15,
+   "jumps": [
+    120.0
+   ],
+   "total": 111.0
+  },
+  {
+   "id": "196441",
+   "name": "FREITAG Selina",
+   "nation": "GER",
+   "rank": 15,
+   "jumps": [
+    118.5
+   ],
+   "total": 111.0
+  },
+  {
+   "id": "212446",
+   "name": "MUEHLBACHER Julia",
+   "nation": "AUT",
+   "rank": 17,
+   "jumps": [
+    115.0
+   ],
+   "total": 109.9
+  },
+  {
+   "id": "261708",
+   "name": "MATTILA Sofia",
+   "nation": "FIN",
+   "rank": 18,
+   "jumps": [
+    114.5
+   ],
+   "total": 108.0
+  },
+  {
+   "id": "251757",
+   "name": "BODLAJ Taja",
+   "nation": "SLO",
+   "rank": 19,
+   "jumps": [
+    116.5
+   ],
+   "total": 107.6
+  },
+  {
+   "id": "227480",
+   "name": "ARNET Sina",
+   "nation": "SUI",
+   "rank": 20,
+   "jumps": [
+    115.5
+   ],
+   "total": 104.4
+  },
+  {
+   "id": "153102",
+   "name": "TAKANASHI Sara",
+   "nation": "JPN",
+   "rank": 21,
+   "jumps": [
+    113.5
+   ],
+   "total": 102.3
+  },
+  {
+   "id": "270907",
+   "name": "GRAESLI Kjersti",
+   "nation": "NOR",
+   "rank": 22,
+   "jumps": [
+    116.0
+   ],
+   "total": 101.1
+  },
+  {
+   "id": "226380",
+   "name": "WIEGELE Hannah",
+   "nation": "AUT",
+   "rank": 23,
+   "jumps": [
+    113.0
+   ],
+   "total": 100.9
+  },
+  {
+   "id": "201632",
+   "name": "MALSINER Jessica",
+   "nation": "ITA",
+   "rank": 24,
+   "jumps": [
+    117.5
+   ],
+   "total": 99.9
+  },
+  {
+   "id": "245487",
+   "name": "LOUTITT Alexandria",
+   "nation": "CAN",
+   "rank": 25,
+   "jumps": [
+    113.0
+   ],
+   "total": 99.3
+  },
+  {
+   "id": "262220",
+   "name": "INGOLIC Mia",
+   "nation": "SLO",
+   "rank": 26,
+   "jumps": [
+    109.0
+   ],
+   "total": 97.3
+  },
+  {
+   "id": "228988",
+   "name": "MIYAJIMA Ringo",
+   "nation": "JPN",
+   "rank": 27,
+   "jumps": [
+    112.5
+   ],
+   "total": 96.9
+  },
+  {
+   "id": "159620",
+   "name": "SETO Yuka",
+   "nation": "JPN",
+   "rank": 28,
+   "jumps": [
+    109.5
+   ],
+   "total": 96.7
+  },
+  {
+   "id": "254748",
+   "name": "KOVACIC Maja",
+   "nation": "SLO",
+   "rank": 29,
+   "jumps": [
+    114.5
+   ],
+   "total": 96.1
+  },
+  {
+   "id": "261055",
+   "name": "KAPUSTIKOVA Kira Maria",
+   "nation": "SVK",
+   "rank": 30,
+   "jumps": [
+    109.0
+   ],
+   "total": 94.2
+  },
+  {
+   "id": "173114",
+   "name": "GOERLICH Luisa",
+   "nation": "GER",
+   "rank": 31,
+   "jumps": [
+    108.5
+   ],
+   "total": 94.0
+  },
+  {
+   "id": "190207",
+   "name": "TWARDOSZ Anna",
+   "nation": "POL",
+   "rank": 32,
+   "jumps": [
+    108.0
+   ],
+   "total": 93.6
+  },
+  {
+   "id": "188722",
+   "name": "PAGNIER Josephine",
+   "nation": "FRA",
+   "rank": 33,
+   "jumps": [
+    109.5
+   ],
+   "total": 92.0
+  },
+  {
+   "id": "262120",
+   "name": "SCHARFENBERG Anna-Fay",
+   "nation": "GER",
+   "rank": 34,
+   "jumps": [
+    109.0
+   ],
+   "total": 90.3
+  },
+  {
+   "id": "211536",
+   "name": "ULRICHOVA Klara",
+   "nation": "CZE",
+   "rank": 35,
+   "jumps": [
+    105.0
+   ],
+   "total": 83.5
+  },
+  {
+   "id": "193107",
+   "name": "PINKELNIG Eva",
+   "nation": "AUT",
+   "rank": 36,
+   "jumps": [
+    107.5
+   ],
+   "total": 83.4
+  },
+  {
+   "id": "258828",
+   "name": "JOHNSON Josie",
+   "nation": "USA",
+   "rank": 36,
+   "jumps": [
+    102.0
+   ],
+   "total": 83.4
+  },
+  {
+   "id": "276236",
+   "name": "THURE Oosa",
+   "nation": "FIN",
+   "rank": 38,
+   "jumps": [
+    100.0
+   ],
+   "total": 74.9
+  },
+  {
+   "id": "239737",
+   "name": "HAECKEL Anne",
+   "nation": "GER",
+   "rank": 39,
+   "jumps": [
+    100.5
+   ],
+   "total": 74.0
+  },
+  {
+   "id": "229325",
+   "name": "INDRACKOVA Anezka",
+   "nation": "CZE",
+   "rank": 40,
+   "jumps": [
+    98.0
+   ],
+   "total": 72.6
+  },
+  {
+   "id": "172150",
+   "name": "DONG Bing",
+   "nation": "CHN",
+   "rank": 41,
+   "jumps": [
+    99.0
+   ],
+   "total": 72.1
+  },
+  {
+   "id": "197320",
+   "name": "KOMAR Katra",
+   "nation": "SLO",
+   "rank": 42,
+   "jumps": [
+    97.5
+   ],
+   "total": 71.5
+  },
+  {
+   "id": "190131",
+   "name": "KARPIEL Kamila",
+   "nation": "POL",
+   "rank": 43,
+   "jumps": [
+    97.5
+   ],
+   "total": 64.6
+  },
+  {
+   "id": "270960",
+   "name": "HLUKHOVA Zhanna",
+   "nation": "UKR",
+   "rank": 44,
+   "jumps": [
+    95.5
+   ],
+   "total": 60.4
+  },
+  {
+   "id": "263677",
+   "name": "THOMAS COUTURAUD Marie",
+   "nation": "FRA",
+   "rank": 45,
+   "jumps": [
+    91.5
+   ],
+   "total": 52.1
+  },
+  {
+   "id": "221320",
+   "name": "ZANITZER Martina",
+   "nation": "ITA",
+   "rank": 46,
+   "jumps": [
+    85.5
+   ],
+   "total": 38.3
+  },
+  {
+   "id": "231633",
+   "name": "MESIKOVA Tamara",
+   "nation": "SVK",
+   "rank": 47,
+   "jumps": [
+    81.0
+   ],
+   "total": 32.0
+  }
+ ]
+}

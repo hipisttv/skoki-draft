@@ -1,6 +1,6 @@
 {
  "season": 2027,
- "updated": "2026-12-04T00:02:23+00:00",
+ "updated": "2026-12-04T19:06:30+00:00",
  "events": [
   {
    "id": "63024",
@@ -600,7 +600,7 @@
        }
       ]
      },
-     "hasResults": false
+     "hasResults": true
     },
     {
      "id": "7822",
@@ -612,7 +612,7 @@
      "gender": "W",
      "team": false,
      "cancelled": false,
-     "hasResults": false
+     "hasResults": true
     },
     {
      "id": "7804",
@@ -954,7 +954,7 @@
        }
       ]
      },
-     "hasResults": false
+     "hasResults": true
     },
     {
      "id": "8014",
