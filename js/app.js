@@ -393,6 +393,7 @@ function render(scrollTop = false) {
   const skY = document.querySelector('.skwin > .skok')?.scrollTop;
   root.innerHTML = shell(active, fn(arg));
   restoreInputs(kept);
+  skPaint();
   document.body.classList.toggle('sk-lock', !!document.querySelector('.skpanel'));
   const skp = document.querySelector('.skwin > .skok');
   if (skp && skY) skp.scrollTop = skY;
@@ -2320,6 +2321,43 @@ function skAthlete(prog, t, done) {
         `<td><span class="skc ${c.c}">${c.v}${c.arrow ? ` <i>${c.arrow}</i>` : ''}</span></td>`).join('')}</tr>`).join('')}</tbody></table></div>` : ''}`;
 }
 
+// Zdjęcie skoczni rysujemy na canvasie (bez adresu pliku, który zdradza nazwę skoczni – „otwórz obraz w nowej karcie”
+// czy przytrzymanie na telefonie nic nie dają). Na canvas trafia już rozmyta, zmniejszona wersja, więc zapisany
+// obrazek też jest rozmyty. Plik wskazuje tylko klucz w pamięci strony, nie nazwa w HTML.
+const skFiles = new Map();
+const skBitmaps = new Map();
+const skFileKey = (file) => { const k = skHash(`${SK_SEED}|${file}`).toString(36); skFiles.set(k, file); return k; };
+async function skLoadBitmap(file) {
+  if (!skBitmaps.has(file)) {
+    skBitmaps.set(file, fetch(`${DATA}/${file}`).then((r) => r.blob()).then((b) => createImageBitmap(b)).catch(() => { skBitmaps.delete(file); return null; }));
+  }
+  return skBitmaps.get(file);
+}
+function skPaint() {
+  for (const cv of document.querySelectorAll('canvas.sk-photo')) {
+    const file = skFiles.get(cv.dataset.f);
+    if (!file) continue;
+    skLoadBitmap(file).then((bmp) => {
+      if (!bmp || !cv.isConnected) return;
+      const blur = Number(cv.dataset.blur) || 0;
+      const W = Math.min(bmp.width, 960);
+      const H = Math.round(bmp.height * W / bmp.width);
+      // im mocniejsze rozmycie, tym mniejsza kopia (przeskalowana w górę daje rozmycie także w zapisanym obrazku)
+      const f = blur ? Math.max(2, blur * 1.6) : 1;
+      const w = Math.max(8, Math.round(W / f));
+      const h = Math.max(5, Math.round(H / f));
+      const tmp = document.createElement('canvas');
+      tmp.width = w; tmp.height = h;
+      tmp.getContext('2d').drawImage(bmp, 0, 0, w, h);
+      cv.width = W; cv.height = H;
+      const ctx = cv.getContext('2d');
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(tmp, 0, 0, W, H);
+    });
+  }
+}
+
 function skHill(prog, t, done) {
   if (!t) return '<p class="muted">Brak zdjęć skoczni.</p>';
   const h = hills[t];
@@ -2334,8 +2372,8 @@ function skHill(prog, t, done) {
   ].filter(Boolean);
   return `<p class="muted small" style="margin:.6rem 0">Która to skocznia? Z kalendarza tego sezonu albo inna znana skocznia Pucharu Świata. Każda nietrafiona próba wyostrza zdjęcie i odkrywa podpowiedź.</p>
     <div class="sk-hill">
-      <figure><img src="${DATA}/${esc(h.file)}" alt="" style="filter:blur(${blur}px);transform:scale(${blur ? 1.12 : 1})">
-        <figcaption>${done ? `${esc(h.hill)} · ` : ''}fot. ${esc(h.author)}, ${esc(h.license)}</figcaption></figure>
+      <figure><canvas class="sk-photo" data-f="${skFileKey(h.file)}" data-blur="${blur}" style="filter:blur(${blur / 2}px);transform:scale(${blur ? 1.12 : 1})"></canvas>
+        <figcaption>${done ? `${esc(h.hill)} · fot. ${esc(h.author)}, ${esc(h.license)}` : 'fot. Wikimedia Commons · autor i licencja po zakończeniu'}</figcaption></figure>
       <div class="sk-side">
         ${done ? `<div class="sk-done ${won ? 'win' : 'lose'}"><div><div class="eyebrow">${won ? `Brawo! Zgadnięte w ${prog.h.length}/${SK_H_MAX}` : 'Tym razem się nie udało'}</div>
             <div class="sk-name">${flag(info.nation)} <b>${esc(t)}</b></div><div class="muted small">${esc(h.hill)} · skocznia ${esc(info.type)}</div></div>
