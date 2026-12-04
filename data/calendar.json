@@ -1,6 +1,6 @@
 {
  "season": 2027,
- "updated": "2026-12-03T23:09:20+00:00",
+ "updated": "2026-12-04T00:02:23+00:00",
  "events": [
   {
    "id": "63024",
@@ -599,7 +599,8 @@
         "nation": "NOR"
        }
       ]
-     }
+     },
+     "hasResults": false
     },
     {
      "id": "7822",
@@ -610,7 +611,8 @@
      "category": "WC",
      "gender": "W",
      "team": false,
-     "cancelled": false
+     "cancelled": false,
+     "hasResults": false
     },
     {
      "id": "7804",
@@ -951,7 +953,8 @@
         "nation": "AUT"
        }
       ]
-     }
+     },
+     "hasResults": false
     },
     {
      "id": "8014",
