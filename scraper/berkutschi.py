@@ -58,13 +58,13 @@ class Matcher:
             self.by_tokens.setdefault((tokens(a["name"]), a["nation"]), []).append(a)
         self.added = []
 
-    def find(self, name, nation, gender):
+    def find(self, name, nation, gender, add=True):
         last, _, first = name.partition(",")
         a = self.by_key.get(name_key(f"{last} {first}", nation))
         if not a:
             cands = [x for x in self.by_tokens.get((tokens(name), nation), []) if x["gender"] == gender]
             a = cands[0] if len(cands) == 1 else None
-        if a:
+        if a or not add:
             return a
         # nowy zawodnik (nie ma go w bazie z FIS) – tymczasowy identyfikator
         full = f"{last.strip().upper()} {first.strip()}".strip()
@@ -137,6 +137,54 @@ def quali_done(data):
     return any(re.search(r"completed|official", m.get("text", ""), re.I) for m in data.get("messages") or [])
 
 
+# ------------------------------------------------------------------ listy startowe (relacja live)
+# Kanał relacji live ma numer codexu FIS konkursu (kwalifikacje 0016 -> /events/16.json).
+# Lista startowa pojawia się w nim, gdy rusza trening / kwalifikacje / 1. seria.
+SL_RANK = {"Start List Training": 0, "Start List Qualification": 1, "Start List 1st Round": 1}
+
+
+def update_startlists(cal, matcher, today):
+    """Dopisuje listy startowe do konkursów z najbliższych 3 dni. Zwraca, czy coś się zmieniło."""
+    changed = False
+    soon = (today + dt.timedelta(days=2)).isoformat()
+    for ev in cal["events"]:
+        for race in ev["races"]:
+            if race["cancelled"] or not race.get("codex") or not (today.isoformat() <= race["date"] <= soon):
+                continue
+            best = "Start List Qualification" if race["category"] == "QUA" else "Start List 1st Round"
+            have = (race.get("startlist") or {}).get("kind")
+            if have == best:
+                continue
+            try:
+                d = (get(f"{LIVE}/events/{int(race['codex'])}.json", as_json=True) or {}).get("data") or {}
+            except Exception as e:  # noqa: BLE001
+                print(f"  lista startowa {race['date']} {ev['place']} {race['category']} {race['gender']}: {e}")
+                continue
+            sl = d.get("startlist") or {}
+            jumpers = sl.get("jumpers") or []
+            # tylko 1. seria (2. seria to już tylko 30 najlepszych); trening tylko przed kwalifikacjami
+            if not jumpers or str(sl.get("runno", "1")) != "1":
+                continue
+            kind = "Start List Training" if d.get("status") == "t" and race["category"] == "QUA" else best
+            if have and SL_RANK.get(have, -1) >= SL_RANK[kind]:
+                continue
+            rows = []
+            for j in sorted(jumpers, key=lambda j: int(j.get("bib") or 999)):
+                nation = (j.get("nat") or "").upper()
+                a = matcher.find(f"{j.get('lastname', '')}, {j.get('firstname', '')}", nation, race["gender"], add=False)
+                rows.append({"id": a["id"] if a else None,
+                             "name": a["name"] if a else f"{j.get('lastname', '')} {j.get('firstname', '')}".strip(),
+                             "nation": nation})
+            race["startlist"] = {"kind": kind, "list": rows}
+            ids = set((ev.get("startlist") or {}).get(race["gender"], [])) | {r["id"] for r in rows if r["id"]}
+            ev["startlist"] = {**(ev.get("startlist") or {}), race["gender"]: sorted(ids)}
+            unknown = [f"{r['name']} ({r['nation']})" for r in rows if not r["id"]]
+            print(f"  lista startowa {race['date']} {ev['place']} {race['category']} {race['gender']}: {len(rows)} ({kind})"
+                  + (f", spoza bazy: {', '.join(unknown)}" if unknown else ""))
+            changed = True
+    return changed
+
+
 # ------------------------------------------------------------------ wspólne
 
 def parse_record_date(s):
@@ -197,12 +245,16 @@ def main():
             if old and (old.get("source") != "berkutschi" or old.get("final")):
                 continue
             pending.append((ev, race))
+    matcher = Matcher(adata["athletes"])
+    print("Berkutschi: listy startowe...")
+    sl_changed = update_startlists(cal, matcher, today)
     if not pending:
-        print("Berkutschi: brak brakujących wyników – nic nie pobieram")
+        print("Berkutschi: brak brakujących wyników")
+        if sl_changed:
+            save(cal, cal_path)
         return
     print("Berkutschi: brakuje " + ", ".join(f"{r['date']} {e['place']} {r['category']} {r['gender']}" for e, r in pending))
 
-    matcher = Matcher(adata["athletes"])
     saved_by_hill = {}  # wcześniejsze wyniki na tej samej skoczni – do rekordu
     for ev in cal["events"]:
         for race in ev["races"]:
