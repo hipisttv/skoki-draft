@@ -169,7 +169,7 @@ def update_startlists(cal, matcher, today):
             if have and SL_RANK.get(have, -1) >= SL_RANK[kind]:
                 continue
             rows = []
-            for j in sorted(jumpers, key=lambda j: int(j.get("bib") or 999)):
+            for j in jumpers:  # w kolejności startu, jak w relacji (i w PDF FIS)
                 nation = (j.get("nat") or "").upper()
                 a = matcher.find(f"{j.get('lastname', '')}, {j.get('firstname', '')}", nation, race["gender"], add=False)
                 rows.append({"id": a["id"] if a else None,
