@@ -192,25 +192,15 @@ async function loadData() {
   for (const r of races) if (bundle[r.id]) results[r.id] = bundle[r.id];
 }
 
-// Ostatnie sprawdzenie FIS przez bota (GitHub Actions) – bot publikuje stronę tylko przy zmianach,
+// Ostatnie sprawdzenie wyników przez bota (GitHub Actions) – bot publikuje stronę tylko przy zmianach,
 // więc czas sprawdzenia bierzemy z publicznego API GitHuba (limit 60 zapytań/h – pytamy co 3 min).
 let lastCheck = null;
-let lastRunId = null;
-let fisDown = false;
 async function fetchLastCheck() {
   try {
     const r = await fetch('https://api.github.com/repos/hipisttv/skoki-draft/actions/workflows/fis.yml/runs?per_page=5&status=success');
     if (!r.ok) return;
     const run = (await r.json()).workflow_runs?.find((x) => x.event !== 'push');
     if (run) lastCheck = new Date(run.updated_at);
-    // czy w tym uruchomieniu FIS nie odpowiadał (krok „FIS niedostępny”) – sprawdzamy raz na uruchomienie
-    if (run && run.id !== lastRunId) {
-      const j = await fetch(run.jobs_url);
-      if (j.ok) {
-        lastRunId = run.id;
-        fisDown = (await j.json()).jobs?.some((job) => job.steps?.some((st) => st.name === 'FIS niedostępny' && st.conclusion === 'success')) || false;
-      }
-    }
   } catch { /* bez sieci / limit – zostaje poprzednia wartość */ }
   updateSyncBar();
 }
@@ -229,8 +219,7 @@ function syncBar() {
   const stale = lastCheck && Date.now() - lastCheck > 90 * 60000;
   return `<div class="syncbar ${stale ? 'stale' : ''}" id="syncbar" title="Bot sprawdza wyniki co ok. 15 minut. Strona sama dociąga nowe dane co 3 minuty.">
     <span class="sync-dot"></span>
-    ${fisDown ? `<span>Wyniki z <b>Berkutschi</b> (FIS blokuje bota) sprawdzone: <b>${lastCheck ? agoLabel(lastCheck) : '…'}</b>${lastCheck ? ` <span class="muted">(${clock(lastCheck)})</span>` : ''}</span>`
-    : `<span>Dane FIS sprawdzone: <b>${lastCheck ? `${agoLabel(lastCheck)}` : '…'}</b>${lastCheck ? ` <span class="muted">(${clock(lastCheck)})</span>` : ''}</span>`}
+    <span>Wyniki z <b>Berkutschi</b> sprawdzone: <b>${lastCheck ? agoLabel(lastCheck) : '…'}</b>${lastCheck ? ` <span class="muted">(${clock(lastCheck)})</span>` : ''}</span>
     <span class="sync-sep">·</span><span>ostatnia zmiana danych: <b>${clock(changed)}</b></span></div>`;
 }
 // aktualizacja samego paska (bez przerysowania całej strony)
