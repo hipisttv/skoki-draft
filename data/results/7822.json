@@ -1,9 +1,9 @@
 {
  "raceId": "7822",
  "date": "2026-12-04",
- "final": false,
+ "final": true,
  "source": "berkutschi",
- "fetched": "2026-12-04T19:06:23+00:00",
+ "fetched": "2026-12-06T00:01:15+00:00",
  "hillRecord": {
   "distance": 131.0,
   "holders": [
