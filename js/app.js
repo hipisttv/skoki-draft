@@ -2574,6 +2574,12 @@ function anCalc(ps, g, mode) {
   return { wk, ath, team, perf, share, rc, athW };
 }
 
+const AN_TABS = [['przeglad', 'Przegląd'], ['druzyny', 'Drużyny'], ['zawodnicy', 'Zawodnicy'], ['kapitanowie', 'Kapitan i skład'], ['draft', 'Draft']];
+const anTab = () => ui.anTab || LS.get('skoki-an-tab', 'przeglad');
+const card = (title, body, sub = '') => `<div class="card"><h3>${title}</h3>${sub ? `<p class="muted small" style="margin:.2rem 0 .8rem">${sub}</p>` : ''}${body}</div>`;
+const tcard = (title, body, side = '') => `<div class="card pad0"><div class="card-head"><h3>${title}</h3><span class="spacer"></span>${side ? `<span class="muted xs">${side}</span>` : ''}</div>${body}</div>`;
+const sect = (...cards) => (cards.length > 1 ? `<div class="section grid-2">${cards.join('')}</div>` : `<div class="section">${cards[0]}</div>`);
+
 function analityka() {
   const head = `<div class="page-head"><div><h1>Analityka</h1><div class="sub">Wykresy, statystyki i ciekawostki ligi</div></div></div>`;
   if (!state.picks.length) return head + `<div class="card empty">${icon('chart')}<b>Analityka ruszy po drafcie</b>Gdy drużyny będą wybrane, pojawią się tu statystyki.</div>`;
@@ -2582,50 +2588,271 @@ function analityka() {
   const st = seasonAnalytics(ps, played);
   const an = anCalc(ps, anG(), anMode());
   const label = seasonLabel(athSeason - 1);
-  let html = head + anSwitches() + kpis(st, played, an, ps);
-  if (played.length) {
-    const sortedPs = [...ps].sort((a, b) => an.team[b.id] - an.team[a.id]);
-    html += `<div class="section grid-2">
-      <div class="card"><h3>Punkty w każdym weekendzie</h3>${legend(ps)}${groupedBars(ps, played, an)}</div>
-      <div class="card"><h3>Pozycje po każdym weekendzie</h3>${legend(ps)}${bumpChart(ps, played, an)}</div>
-    </div>
-    <div class="section grid-2">
-      <div class="card"><h3>Suma punktów</h3><p class="muted small" style="margin:.2rem 0 .8rem">Ranking ligi według wybranego filtra.</p>${simpleBars(sortedPs.map((p) => [p, an.team[p.id]]), 'pkt')}</div>
-      <div class="card"><h3>Wygrane weekendy</h3><p class="muted small" style="margin:.2rem 0 .8rem">W ilu weekendach drużyna zdobyła najwięcej punktów (remis liczy się każdemu).</p>${simpleBars(weekendWins(ps, played, an), 'wygr.')}</div>
-    </div>
-    <div class="section card"><h3>Skąd biorą się punkty</h3><p class="muted small" style="margin:.2rem 0 .8rem">Podział punktów każdej drużyny: miejsca, bonusy, dodatek za kapitana, mnożnik ×3 i kary (wszyscy zawodnicy, punkty ligi).</p>${sourceBars(ps, st)}</div>
-    <div class="section grid-2">
-      <div class="card pad0"><div class="card-head"><h3>MVP sezonu${anGLabel()}</h3><span class="spacer"></span><span class="muted xs">punkty dla drużyny</span></div>${mvpTable(an)}</div>
-      <div class="card pad0"><div class="card-head"><h3>Najlepsze występy${anGLabel()}</h3><span class="spacer"></span><span class="muted xs">jeden konkurs</span></div>${bestPerformances(an)}</div>
-    </div>
-    <div class="section grid-2">
-      <div class="card"><h3>Zaskoczenia i rozczarowania draftu${anGLabel()}</h3>${draftValue(an)}</div>
-      <div class="card"><h3>Forma względem sezonu ${label}${anGLabel()}</h3>${formVsPrev()}</div>
-    </div>
-    <div class="section grid-2">
-      <div class="card pad0"><div class="card-head"><h3>Kapitanowie</h3></div>${captainTable(ps, st)}</div>
-      <div class="card"><h3>Trafność wyboru kapitana</h3><p class="muted small" style="margin:.2rem 0 .8rem">Ile punktów drużyna straciła, bo kapitanem nie był najlepszy zawodnik składu w danym weekendzie (bez kar).</p>${simpleBars(captainMiss(ps, played), 'pkt straty')}</div>
-    </div>
-    <div class="section grid-2">
-      <div class="card"><h3>Mężczyźni i kobiety w punktach</h3><p class="muted small" style="margin:.2rem 0 .8rem">Ile punktów drużyny dali mężczyźni, a ile kobiety (${({ total: 'punkty ligi', clean: 'na czysto', bonus: 'same bonusy' })[anMode()]}).</p>${genderShare(ps, an)}</div>
-      <div class="card"><h3>Polacy w składach${anGLabel()}</h3><p class="muted small" style="margin:.2rem 0 .8rem">Punkty, które drużynie dali Polacy i Polki.</p>${simpleBars(ps.map((p) => [p, polishPoints(p.id, an)]), 'pkt')}</div>
-    </div>
-    <div class="section card pad0"><div class="card-head"><h3>Regularność</h3><span class="spacer"></span><span class="muted xs">punkty na weekend${anGLabel()}</span></div>${steadiness(ps, played, an)}</div>
-    <div class="section card pad0"><div class="card-head"><h3>Bilans bezpośredni</h3><span class="spacer"></span><span class="muted xs">wygrane weekendy w parach: wiersz kontra kolumna</span></div>${headToHead(ps, played, an)}</div>
-    <div class="section grid-2">
-      <div class="card"><h3>Punkty na ławce</h3><p class="muted small" style="margin:.2rem 0 .8rem">Ile punktów zdobyli rezerwowi, którzy nie byli w składzie — czyli ile przepadło.</p>${simpleBars(ps.map((p) => [p, st.bench[p.id]]), 'pkt')}</div>
-      <div class="card"><h3>Najdłuższe skoki zawodników ligi${anGLabel()}</h3>${longestJumps()}</div>
-    </div>${moreStats(ps, played, an)}`;
-  } else {
-    html += `<div class="section card empty">${icon('snow')}<b>Wykresy punktów pojawią się po pierwszym konkursie</b>Na razie statystyki składów na podstawie sezonu ${label}.</div>`;
+  const G = anGLabel();
+  const tab = anTab();
+  let html = head + `<div class="seg an-tabs">${AN_TABS.map(([k, l]) => `<button data-action="anTab" data-v="${k}" class="${tab === k ? 'on' : ''}">${l}</button>`).join('')}</div>` + anSwitches();
+  if (!played.length && tab !== 'druzyny') {
+    return html + `<div class="section card empty">${icon('snow')}<b>Statystyki pojawią się po pierwszym konkursie</b>Na razie zobacz zakładkę Drużyny — składy na podstawie sezonu ${label}.</div>`;
   }
-  html += `<div class="section grid-2">
-      <div class="card"><h3>Średni wiek drużyn</h3>${simpleBars(ps.map((p) => [p, avgAge(calc.teams[p.id] || [])]), 'lat', true)}</div>
-      <div class="card"><h3>Siła wg sezonu ${label}</h3><p class="muted small" style="margin:.2rem 0 .8rem">Średnio punktów PŚ ${label} na weekend — suma zawodników drużyny.</p>
-        ${simpleBars(ps.map((p) => [p, (calc.teams[p.id] || []).reduce((t, id) => t + (avgPrev(id) || 0), 0)]), 'pkt/weekend', true)}</div>
-    </div>
-    <div class="section card"><h3>Kraje w składach</h3>${nationsTable(ps)}</div>`;
+  const sortedPs = [...ps].sort((a, b) => an.team[b.id] - an.team[a.id]);
+  if (tab === 'przeglad') {
+    html += kpis(st, played, an, ps)
+      + sect(card('Punkty w każdym weekendzie', legend(ps) + groupedBars(ps, played, an)), card('Pozycje po każdym weekendzie', legend(ps) + bumpChart(ps, played, an)))
+      + `<div class="section card"><h3>Przebieg sezonu${G}</h3>${legend(ps)}${chart(ps, played, (w, p) => an.wk[w.id][p.id])}</div>`
+      + sect(card('Strata do lidera', legend(ps) + gapChart(ps, played, an), 'Ile punktów brakowało do pierwszego miejsca po każdym weekendzie.'), card('Liderzy ligi', leaderHistory(ps, played, an), 'Kto prowadził po każdym weekendzie.'))
+      + `<div class="section">${tcard('Mapa weekendów', heatmap(ps, played, an), `punkty drużyn w każdym weekendzie${G}`)}</div>`
+      + sect(card('Suma punktów', simpleBars(sortedPs.map((p) => [p, an.team[p.id]]), 'pkt'), 'Ranking ligi według wybranego filtra.'), card('Prognoza na koniec sezonu', projection(ps, played, an), `Średnia z ${played.length} weekend. × ${weekends.length} weekendów sezonu.`))
+      + sect(card('Wygrane weekendy', simpleBars(weekendWins(ps, played, an), 'wygr.'), 'W ilu weekendach drużyna zdobyła najwięcej punktów.'), card('Podia weekendów', weekendPodia(ps, played, an), 'Ile razy drużyna była 1., 2. i 3. w weekendzie.'))
+      + sect(card('Wygrane konkursy', simpleBars(raceWins(ps, an), 'wygr.'), 'W ilu pojedynczych konkursach (i kwalifikacjach) drużyna zdobyła najwięcej.'), card('Forma: ostatnie 2 weekendy', hotCold(ps, played, an), 'Średnia z dwóch ostatnich weekendów wobec średniej sezonu.'))
+      + sect(card('Rekordy ligi', leagueRecords(ps, played, an)), card('Najciaśniejsze weekendy', closeWeekends(ps, played, an), 'Najmniejsza różnica między 1. a 2. drużyną weekendu.'));
+  } else if (tab === 'druzyny') {
+    if (played.length) {
+      html += `<div class="section card"><h3>Skąd biorą się punkty</h3><p class="muted small" style="margin:.2rem 0 .8rem">Podział punktów każdej drużyny: miejsca, bonusy, dodatek za kapitana, mnożnik ×3 i kary (wszyscy zawodnicy, punkty ligi).</p>${sourceBars(ps, st)}</div>`
+        + `<div class="section">${tcard('Regularność', steadiness(ps, played, an), `punkty na weekend${G}`)}</div>`
+        + `<div class="section">${tcard('Bilans bezpośredni', headToHead(ps, played, an), 'wygrane weekendy w parach: wiersz kontra kolumna')}</div>`
+        + `<div class="section">${tcard('Mocne strony', strongSides(ps), 'miejsce drużyny w osobnych rankingach')}</div>`
+        + sect(card('Mężczyźni i kobiety w punktach', genderShare(ps, an), `Ile punktów drużyny dali mężczyźni, a ile kobiety (${({ total: 'punkty ligi', clean: 'na czysto', bonus: 'same bonusy' })[anMode()]}).`), card(`Typy skoczni${G}`, hillTypes(ps, an), 'Punkty na skoczniach normalnych, dużych i mamucich.'))
+        + sect(card(`Konkursy i kwalifikacje${G}`, qualiVsComp(ps, an), 'Ile punktów dały konkursy, a ile kwalifikacje.'), card(`Udział w punktach PŚ${G}`, wcShare(ps), 'Jaki procent wszystkich punktów PŚ za miejsca zdobyli zawodnicy drużyny.'))
+        + sect(card('Wykorzystanie potencjału', potential(ps, played), `Punkty ligi wobec idealnego składu: najlepszych ${TEAM.men} mężczyzn + ${TEAM.women} kobieta w każdym weekendzie i najlepszy z nich jako kapitan.`), card(`Punkty na zawodnika w składzie${G}`, perStarter(ps, played, an), 'Średnio na jednego zawodnika w składzie w weekendzie.'))
+        + sect(card(`Zgranie składu${G}`, chemistry(ps, played, an), 'Średnio jaki procent zawodników w składzie punktował w weekendzie.'), card(`Polacy w składach${G}`, simpleBars(ps.map((p) => [p, polishPoints(p.id, an)]), 'pkt'), 'Punkty, które drużynie dali Polacy i Polki.'));
+    }
+    html += sect(card('Średni wiek drużyn', simpleBars(ps.map((p) => [p, avgAge(calc.teams[p.id] || [])]), 'lat', true)),
+      card(`Siła wg sezonu ${label}`, simpleBars(ps.map((p) => [p, (calc.teams[p.id] || []).reduce((t, id) => t + (avgPrev(id) || 0), 0)]), 'pkt/weekend', true), `Średnio punktów PŚ ${label} na weekend — suma zawodników drużyny.`))
+      + `<div class="section card"><h3>Kraje w składach</h3>${nationsTable(ps)}</div>`;
+  } else if (tab === 'zawodnicy') {
+    html += sect(tcard(`MVP sezonu${G}`, mvpTable(an), 'punkty dla drużyny'), tcard(`Najlepsze występy${G}`, bestPerformances(an), 'jeden konkurs'))
+      + sect(tcard(`Najlepsze weekendy zawodników${G}`, bestAthleteWeekends(an, played)), card(`Forma względem sezonu ${label}${G}`, formVsPrev()))
+      + `<div class="section">${tcard(`Miejsca zawodników drużyn${G}`, placesTable(ps), 'wszyscy zawodnicy drużyny, także rezerwowi')}</div>`
+      + sect(card(`Kto ciągnie drużynę${G}`, carry(ps, an), 'Najlepszy zawodnik i jego udział w punktach drużyny.'), card(`Bonusy zdobyte w składzie${G}`, bonusCounts(ps), 'Ile razy zawodnicy ze składu zgarnęli bonus.'))
+      + sect(card(`Najdłuższe skoki zawodników ligi${G}`, longestJumps()), card(`Średnia odległość${G}`, avgDistance(ps), 'Średnia długość wszystkich skoków zawodników drużyny w konkursach.'))
+      + sect(card(`Tuż za punktami${G}`, nearMisses(ps), 'Miejsca 31–40 w konkursach — zabrakło niewiele do punktów.'), card(`Jeszcze bez punktów${G}`, zeroes(ps, an), 'Zawodnicy, którzy nie dali drużynie ani punktu — także ci, którzy punktowali, siedząc na ławce.'))
+      + sect(card(`Punkty według krajów${G}`, nationPoints(an), 'Ile punktów drużynom dali zawodnicy z danego kraju.'), card(`Wiek a punkty${G}`, agePoints(an), 'Punkty zawodników z drużyn według wieku.'));
+  } else if (tab === 'kapitanowie') {
+    html += sect(tcard('Kapitanowie', captainTable(ps, st)), card('Trafność wyboru kapitana', simpleBars(captainMiss(ps, played), 'pkt straty'), 'Ile punktów drużyna straciła, bo kapitanem nie był najlepszy zawodnik składu w danym weekendzie (bez kar).'))
+      + sect(card('Kapitanowie — kogo wybierano', captainsList(ps, played)), card('Kapitanowie z karą', captainPenalties(ps), 'Kto jako kapitan skończył poza top 30 i kosztował drużynę karę.'))
+      + sect(card('Punkty na ławce', simpleBars(ps.map((p) => [p, st.bench[p.id]]), 'pkt'), 'Ile punktów zdobyli rezerwowi, którzy nie byli w składzie — czyli ile przepadło.'), card('Najdroższe ławki', benchList(ps, played), 'Rezerwowi, którzy zdobyli najwięcej punktów poza składem.'))
+      + `<div class="section">${tcard('Aktywność menedżerów', managerActivity(ps))}</div>`;
+  } else {
+    html += sect(card(`Zaskoczenia i rozczarowania draftu${G}`, draftValue(an)), card(`Wartość rund draftu${G}`, roundValue(an), 'Średnio punktów zawodnika wybranego w danej rundzie.'))
+      + sect(card(`Wybór a wynik${G}`, valueOverPick(an), 'Numer wyboru w drafcie wobec miejsca w rankingu punktów zawodników z drużyn.'), card(`Najlepsi niewybrani${G}`, undrafted(), 'Zawodnicy spoza drużyn z największą liczbą punktów ligi (bez kapitana).'))
+      + `<div class="section">${tcard('Draft drużyn — bilans', draftTeams(ps, an), 'suma punktów zawodników według rundy wyboru')}</div>`;
+  }
   return html;
+}
+
+function projection(ps, played, an) {
+  const n = played.length || 1;
+  const rows = [...ps].map((p) => [p, Math.round((an.team[p.id] / n) * weekends.length)]).sort((a, b) => b[1] - a[1]);
+  return simpleBars(rows, 'pkt');
+}
+
+function weekendPodia(ps, played, an) {
+  const c = Object.fromEntries(ps.map((p) => [p.id, [0, 0, 0]]));
+  for (const w of played) {
+    const order = [...ps].sort((a, b) => an.wk[w.id][b.id] - an.wk[w.id][a.id]);
+    order.slice(0, 3).forEach((p, i) => c[p.id][i]++);
+  }
+  const rows = [...ps].sort((a, b) => c[b.id][0] - c[a.id][0] || c[b.id][1] - c[a.id][1] || c[b.id][2] - c[a.id][2]);
+  return `<div class="tablewrap"><table><thead><tr><th>Drużyna</th><th class="num">🥇</th><th class="num">🥈</th><th class="num">🥉</th><th class="num">Razem</th></tr></thead>
+    <tbody>${rows.map((p) => `<tr><td>${owner(p.id)}</td>${c[p.id].map((v) => `<td class="num">${v || '<span class="muted">0</span>'}</td>`).join('')}<td class="pts">${c[p.id].reduce((t, v) => t + v, 0)}</td></tr>`).join('')}</tbody></table></div>`;
+}
+
+function hotCold(ps, played, an) {
+  const last = played.slice(-2);
+  const rows = ps.map((p) => {
+    const avg = an.team[p.id] / (played.length || 1);
+    const rec = last.reduce((t, w) => t + an.wk[w.id][p.id], 0) / (last.length || 1);
+    return { p, avg, rec, d: rec - avg };
+  }).sort((a, b) => b.d - a.d);
+  return rows.map((r) => `<div class="player"><div class="grow">${owner(r.p.id)}<div class="under muted xs">sezon ${fmt1(r.avg)} → ostatnio <b>${fmt1(r.rec)}</b> pkt/weekend</div></div>
+    <span class="ptspill" style="color:${r.d >= 0 ? 'var(--good)' : 'var(--bad)'}">${r.d >= 0 ? '🔥 +' : '🧊 '}${fmt1(r.d)}</span></div>`).join('');
+}
+
+function leagueRecords(ps, played, an) {
+  const items = [];
+  let bestRace = null; let worstW = null; let bestW = null; let margin = null;
+  for (const w of weekends) for (const r of w.races) {
+    const per = an.rc[r.id]; if (!per) continue;
+    for (const p of ps) if (!bestRace || per[p.id] > bestRace.v) bestRace = { v: per[p.id], p, r };
+  }
+  for (const w of played) {
+    const order = [...ps].sort((a, b) => an.wk[w.id][b.id] - an.wk[w.id][a.id]);
+    const top = order[0]; const low = order[order.length - 1];
+    if (!bestW || an.wk[w.id][top.id] > bestW.v) bestW = { v: an.wk[w.id][top.id], p: top, w };
+    if (!worstW || an.wk[w.id][low.id] < worstW.v) worstW = { v: an.wk[w.id][low.id], p: low, w };
+    if (order[1]) { const d = an.wk[w.id][top.id] - an.wk[w.id][order[1].id]; if (!margin || d > margin.v) margin = { v: d, p: top, w }; }
+  }
+  const lead = (() => { const best = Math.max(...ps.map((p) => an.team[p.id])); const sorted = [...ps].sort((a, b) => an.team[b.id] - an.team[a.id]); return sorted[1] ? { v: best - an.team[sorted[1].id], p: sorted[0] } : null; })();
+  if (bestRace) items.push(['Najwięcej w jednym konkursie', bestRace.v, bestRace.p, `${bestRace.r.place} · ${fmtDay(bestRace.r.date)}${bestRace.r.category === 'QUA' ? ' · kwal.' : ''}`]);
+  if (bestW) items.push(['Najlepszy weekend', bestW.v, bestW.p, bestW.w.name]);
+  if (worstW) items.push(['Najsłabszy weekend', worstW.v, worstW.p, worstW.w.name]);
+  if (margin) items.push(['Najwyższa wygrana weekendu', `+${margin.v}`, margin.p, margin.w.name]);
+  if (lead) items.push(['Przewaga lidera teraz', `+${lead.v}`, lead.p, 'nad 2. miejscem']);
+  return items.map(([l, v, p, sub]) => `<div class="player"><div class="grow"><b>${l}</b><div class="under muted xs">${owner(p.id)} · ${esc(sub)}</div></div><span class="ptspill">${v}</span></div>`).join('') || '<div class="muted small">—</div>';
+}
+
+function closeWeekends(ps, played, an) {
+  const rows = played.map((w) => {
+    const order = [...ps].sort((a, b) => an.wk[w.id][b.id] - an.wk[w.id][a.id]);
+    return { w, a: order[0], b: order[1], d: order[1] ? an.wk[w.id][order[0].id] - an.wk[w.id][order[1].id] : null };
+  }).filter((x) => x.d != null).sort((a, b) => a.d - b.d).slice(0, 5);
+  return rows.map((x) => `<div class="player"><div class="grow"><b>${esc(x.w.name)}</b><div class="under muted xs">${owner(x.a.id)} ${an.wk[x.w.id][x.a.id]} : ${an.wk[x.w.id][x.b.id]} ${owner(x.b.id)}</div></div><span class="ptspill">${x.d ? `${x.d} pkt` : 'remis'}</span></div>`).join('') || '<div class="muted small">—</div>';
+}
+
+// miejsce drużyny w rankingach: łącznie, mężczyźni, kobiety, na czysto, bonusy
+function strongSides(ps) {
+  const variants = [['Łącznie', 'ALL', 'total'], ['Mężczyźni', 'M', 'total'], ['Kobiety', 'W', 'total'], ['Na czysto', 'ALL', 'clean'], ['Bonusy', 'ALL', 'bonus']];
+  const ranks = variants.map(([, g, m]) => {
+    const t = anCalc(ps, g, m).team;
+    const order = [...ps].sort((a, b) => t[b.id] - t[a.id]);
+    return Object.fromEntries(order.map((p, i) => [p.id, { r: i + 1, v: t[p.id] }]));
+  });
+  const n = ps.length;
+  const col = (r) => (r === 1 ? 'var(--good)' : r === n ? 'var(--bad)' : 'inherit');
+  return `<div class="tablewrap"><table><thead><tr><th>Drużyna</th>${variants.map(([l]) => `<th class="num">${l}</th>`).join('')}</tr></thead>
+    <tbody>${ps.map((p) => `<tr><td>${owner(p.id)}</td>${ranks.map((rk) => `<td class="num" style="color:${col(rk[p.id].r)}"><b>${rk[p.id].r}.</b> <span class="muted xs">${rk[p.id].v}</span></td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+
+const hillKind = (r) => (/Flying/.test(r.discipline) ? 'F' : /Normal/.test(r.discipline) ? 'N' : 'L');
+function splitBy(ps, an, keyOf, keys) {
+  const s = Object.fromEntries(ps.map((p) => [p.id, Object.fromEntries(keys.map(([k]) => [k, 0]))]));
+  for (const w of weekends) for (const r of w.races) {
+    const per = an.rc[r.id]; if (!per) continue;
+    const k = keyOf(r);
+    for (const p of ps) s[p.id][k] += per[p.id];
+  }
+  return `<div class="tablewrap"><table><thead><tr><th>Drużyna</th>${keys.map(([, l]) => `<th class="num">${l}</th>`).join('')}</tr></thead>
+    <tbody>${ps.map((p) => `<tr><td>${owner(p.id)}</td>${keys.map(([k]) => `<td class="num">${s[p.id][k] || '<span class="muted">0</span>'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+const hillTypes = (ps, an) => splitBy(ps, an, hillKind, [['N', 'Normalne'], ['L', 'Duże'], ['F', 'Mamucie']]);
+const qualiVsComp = (ps, an) => splitBy(ps, an, (r) => (r.category === 'QUA' ? 'Q' : r.champ ? 'C' : 'W'), [['W', 'Konkursy PŚ'], ['Q', 'Kwalifikacje'], ['C', 'MŚ']]);
+
+function wcShare(ps) {
+  const rp = anRacePts(); const g = anG();
+  let all = 0; const team = Object.fromEntries(ps.map((p) => [p.id, 0]));
+  const own = {}; for (const p of ps) for (const id of calc.teams[p.id] || []) own[id] = p.id;
+  for (const w of weekends) for (const r of w.races) {
+    if (!rp[r.id] || !isMain(r) || r.champ || (g !== 'ALL' && r.gender !== g)) continue;
+    for (const [id, pt] of rp[r.id]) { all += pt.place; if (own[id]) team[own[id]] += pt.place; }
+  }
+  const rows = [...ps].sort((a, b) => team[b.id] - team[a.id]).map((p) => [p, all ? Math.round((team[p.id] / all) * 1000) / 10 : 0]);
+  const free = all ? Math.round((1 - Object.values(team).reduce((t, v) => t + v, 0) / all) * 1000) / 10 : 0;
+  return simpleBars(rows, '%', true) + `<p class="muted xs" style="margin-top:.5rem">Zawodnicy spoza drużyn: ${fmt1(free)}%</p>`;
+}
+
+function chemistry(ps, played, an) {
+  const g = anG();
+  const rows = ps.map((p) => {
+    let sum = 0; let n = 0;
+    for (const w of played) {
+      const st = lineupFor(state, weekends, w.id, p.id, calc.teams[p.id] || [], byId).starters.filter((id) => g === 'ALL' || byId[id]?.gender === g);
+      if (!st.length) continue;
+      sum += st.filter((id) => (an.athW[w.id]?.[id] || 0) > 0).length / st.length; n++;
+    }
+    return [p, n ? Math.round((sum / n) * 100) : 0];
+  }).sort((a, b) => b[1] - a[1]);
+  return simpleBars(rows, '%');
+}
+
+function bonusCounts(ps) {
+  const g = anG();
+  const c = Object.fromEntries(ps.map((p) => [p.id, { longest: 0, quali: 0, record: 0 }]));
+  for (const byP of Object.values(calc.byRace)) for (const p of ps) for (const a of byP[p.id]?.athletes || []) {
+    if (g !== 'ALL' && byId[a.id]?.gender !== g) continue;
+    if (a.base.longest) c[p.id].longest++;
+    if (a.base.quali) c[p.id].quali++;
+    if (a.base.record) c[p.id].record++;
+  }
+  return `<div class="tablewrap"><table><thead><tr><th>Drużyna</th><th class="num" title="Najdłuższy skok konkursu">📏 Najdłuższy</th><th class="num" title="Wygrane kwalifikacje">Kwal.</th><th class="num" title="Rekord skoczni">Rekord</th></tr></thead>
+    <tbody>${[...ps].sort((a, b) => (c[b.id].longest + c[b.id].quali + c[b.id].record) - (c[a.id].longest + c[a.id].quali + c[a.id].record)).map((p) => `<tr><td>${owner(p.id)}</td><td class="num">${c[p.id].longest}</td><td class="num">${c[p.id].quali}</td><td class="num">${c[p.id].record}</td></tr>`).join('')}</tbody></table></div>`;
+}
+
+function avgDistance(ps) {
+  const g = anG();
+  const rows = ps.map((p) => {
+    const ids = new Set(calc.teams[p.id] || []); let s = 0; let n = 0;
+    for (const w of weekends) for (const r of w.races) {
+      const res = results[r.id];
+      if (!res || !isMain(r) || !countsForLeague(r, state.settings) || (g !== 'ALL' && r.gender !== g)) continue;
+      for (const x of res.results) if (ids.has(x.id)) for (const j of x.jumps || []) { s += j; n++; }
+    }
+    return [p, n ? s / n : null];
+  }).sort((a, b) => (b[1] || 0) - (a[1] || 0));
+  return simpleBars(rows, 'm', true);
+}
+
+function nearMisses(ps) {
+  const g = anG(); const cnt = {};
+  const owned = new Set(state.picks);
+  for (const w of weekends) for (const r of w.races) {
+    const res = results[r.id];
+    if (!res || !isMain(r) || !countsForLeague(r, state.settings) || (g !== 'ALL' && r.gender !== g)) continue;
+    for (const x of res.results) if (owned.has(x.id) && x.rank > 30 && x.rank <= 40) cnt[x.id] = (cnt[x.id] || 0) + 1;
+  }
+  const top = Object.entries(cnt).sort((a, b) => b[1] - a[1]).slice(0, 8);
+  return top.map(([id, c]) => `<div class="player"><div class="grow">${ath(id, { photo: true, gender: false })}<div class="under muted xs">${owner(ownerOf(id))}</div></div><span class="ptspill">${c}×</span></div>`).join('') || '<div class="muted small">Nikt — wszyscy albo punktują, albo odpadają wcześniej</div>';
+}
+
+function captainPenalties(ps) {
+  const cnt = {};
+  for (const w of weekends) for (const r of w.races) {
+    const byP = calc.byRace[r.id]; if (!byP) continue;
+    for (const p of ps) {
+      if (!byP[p.id]?.penalty) continue;
+      const c = lineupFor(state, weekends, w.id, p.id, calc.teams[p.id] || [], byId).captain;
+      if (!c) continue;
+      const k = `${p.id}|${c}`;
+      cnt[k] = cnt[k] || { pid: p.id, id: c, n: 0, pts: 0 };
+      cnt[k].n++; cnt[k].pts += byP[p.id].penalty;
+    }
+  }
+  const rows = Object.values(cnt).sort((a, b) => a.pts - b.pts);
+  return rows.map((x) => `<div class="player"><div class="grow">${ath(x.id, { photo: true, gender: false })}<div class="under muted xs">${owner(x.pid)} · ${x.n}× poza top 30</div></div><span class="ptspill" style="color:var(--bad)">${x.pts}</span></div>`).join('') || '<div class="muted small">Jeszcze żadnej kary 👏</div>';
+}
+
+function benchList(ps, played) {
+  const rp = anRacePts(); const rows = {};
+  for (const w of played) for (const p of ps) {
+    const ids = calc.teams[p.id] || [];
+    const st = lineupFor(state, weekends, w.id, p.id, ids, byId).starters;
+    for (const r of w.races) {
+      const pts = rp[r.id]; if (!pts) continue;
+      for (const id of ids) if (!st.includes(id)) { const v = pts.get(id)?.total || 0; if (v) { rows[id] = rows[id] || { id, pid: p.id, v: 0 }; rows[id].v += v; } }
+    }
+  }
+  return Object.values(rows).sort((a, b) => b.v - a.v).slice(0, 8)
+    .map((x) => `<div class="player"><div class="grow">${ath(x.id, { photo: true, gender: false })}<div class="under muted xs">${owner(x.pid)}</div></div><span class="ptspill">${x.v} pkt</span></div>`).join('') || '<div class="muted small">—</div>';
+}
+
+function valueOverPick(an) {
+  const g = anG();
+  const val = (id) => (anMode() === 'clean' ? calc.raw[id] || 0 : an.ath[id] || 0);
+  const seq = snakeOrder(state.draftOrder);
+  const picks = state.picks.map((id, i) => ({ id, no: i + 1, pid: seq[i]?.pid })).filter((x) => g === 'ALL' || byId[x.id]?.gender === g);
+  const byVal = [...picks].sort((a, b) => val(b.id) - val(a.id));
+  byVal.forEach((x, i) => { x.vr = i + 1; });
+  const pickRank = [...picks].sort((a, b) => a.no - b.no); pickRank.forEach((x, i) => { x.pr = i + 1; });
+  const d = picks.map((x) => ({ ...x, d: x.pr - x.vr }));
+  const row = (x) => `<div class="player"><div class="grow">${ath(x.id, { photo: true, gender: false })}<div class="under muted xs">wybór ${x.no} → ${x.vr}. w punktach · ${esc(pname(x.pid))}</div></div><span class="ptspill" style="color:${x.d > 0 ? 'var(--good)' : 'var(--bad)'}">${x.d > 0 ? '+' : ''}${x.d}</span></div>`;
+  return `<div class="sect">Dużo lepiej niż numer wyboru</div>${[...d].sort((a, b) => b.d - a.d).slice(0, 5).map(row).join('')}
+    <div class="sect">Dużo gorzej niż numer wyboru</div>${[...d].sort((a, b) => a.d - b.d).slice(0, 5).map(row).join('')}`;
+}
+
+function undrafted() {
+  const g = anG(); const owned = new Set(state.picks);
+  const rows = Object.entries(calc.raw).filter(([id, v]) => v > 0 && !owned.has(id) && (g === 'ALL' || byId[id]?.gender === g)).sort((a, b) => b[1] - a[1]).slice(0, 10);
+  return rows.map(([id, v]) => `<div class="player"><div class="grow">${ath(id, { photo: true, gender: false })}<div class="under muted xs">${byId[id]?.wcRank ? `${byId[id].wcRank}. w PŚ ${seasonLabel(athSeason - 1)}` : 'bez punktów PŚ w zeszłym sezonie'}</div></div><span class="ptspill">${v} pkt</span></div>`).join('') || '<div class="muted small">—</div>';
+}
+
+function draftTeams(ps, an) {
+  const seq = snakeOrder(state.draftOrder); const g = anG();
+  const val = (id) => (anMode() === 'clean' ? calc.raw[id] || 0 : an.ath[id] || 0);
+  const rounds = Math.max(0, ...seq.slice(0, state.picks.length).map((x) => x.round));
+  const t = Object.fromEntries(ps.map((p) => [p.id, {}]));
+  state.picks.forEach((id, i) => { const s = seq[i]; if (!s || !t[s.pid] || (g !== 'ALL' && byId[id]?.gender !== g)) return; t[s.pid][s.round] = (t[s.pid][s.round] || 0) + val(id); });
+  const max = Math.max(1, ...Object.values(t).flatMap((x) => Object.values(x)));
+  return `<div class="tablewrap"><table class="heattab"><thead><tr><th>Drużyna</th>${Array.from({ length: rounds }, (_, i) => `<th class="num">R${i + 1}</th>`).join('')}</tr></thead>
+    <tbody>${ps.map((p) => `<tr><td>${owner(p.id)}</td>${Array.from({ length: rounds }, (_, i) => { const v = t[p.id][i + 1]; return v == null ? '<td class="num muted">–</td>' : `<td class="num heat" style="background:rgba(31,111,235,${0.08 + Math.max(0, v / max) * 0.6})">${v}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div>`;
 }
 
 function weekendWins(ps, played, an) {
@@ -2981,36 +3208,6 @@ function perStarter(ps, played, an) {
   return simpleBars(rows, 'pkt/zaw./weekend', true);
 }
 
-function moreStats(ps, played, an) {
-  return `<div class="section card"><h3>Przebieg sezonu${anGLabel()}</h3>${legend(ps)}${chart(ps, played, (w, p) => an.wk[w.id][p.id])}</div>
-    <div class="section grid-2">
-      <div class="card"><h3>Strata do lidera</h3><p class="muted small" style="margin:.2rem 0 .8rem">Ile punktów brakowało do pierwszego miejsca po każdym weekendzie.</p>${legend(ps)}${gapChart(ps, played, an)}</div>
-      <div class="card"><h3>Liderzy ligi</h3><p class="muted small" style="margin:.2rem 0 .8rem">Kto prowadził po każdym weekendzie.</p>${leaderHistory(ps, played, an)}</div>
-    </div>
-    <div class="section card pad0"><div class="card-head"><h3>Mapa weekendów</h3><span class="spacer"></span><span class="muted xs">punkty drużyn w każdym weekendzie${anGLabel()}</span></div>${heatmap(ps, played, an)}</div>
-    <div class="section grid-2">
-      <div class="card"><h3>Wygrane konkursy</h3><p class="muted small" style="margin:.2rem 0 .8rem">W ilu pojedynczych konkursach (i kwalifikacjach) drużyna zdobyła najwięcej.</p>${simpleBars(raceWins(ps, an), 'wygr.')}</div>
-      <div class="card"><h3>Kto ciągnie drużynę${anGLabel()}</h3><p class="muted small" style="margin:.2rem 0 .8rem">Najlepszy zawodnik i jego udział w punktach drużyny.</p>${carry(ps, an)}</div>
-    </div>
-    <div class="section card pad0"><div class="card-head"><h3>Miejsca zawodników drużyn${anGLabel()}</h3><span class="spacer"></span><span class="muted xs">wszyscy zawodnicy drużyny, także rezerwowi</span></div>${placesTable(ps)}</div>
-    <div class="section grid-2">
-      <div class="card"><h3>Wykorzystanie potencjału</h3><p class="muted small" style="margin:.2rem 0 .8rem">Punkty ligi wobec idealnego składu: najlepszych ${TEAM.men} mężczyzn + ${TEAM.women} kobieta w każdym weekendzie i najlepszy z nich jako kapitan.</p>${potential(ps, played)}</div>
-      <div class="card"><h3>Punkty na zawodnika w składzie${anGLabel()}</h3><p class="muted small" style="margin:.2rem 0 .8rem">Średnio na jednego zawodnika w składzie w weekendzie.</p>${perStarter(ps, played, an)}</div>
-    </div>
-    <div class="section grid-2">
-      <div class="card pad0"><div class="card-head"><h3>Najlepsze weekendy zawodników${anGLabel()}</h3></div>${bestAthleteWeekends(an, played)}</div>
-      <div class="card"><h3>Kapitanowie — kogo wybierano</h3>${captainsList(ps, played)}</div>
-    </div>
-    <div class="section grid-2">
-      <div class="card"><h3>Wartość rund draftu${anGLabel()}</h3><p class="muted small" style="margin:.2rem 0 .8rem">Średnio punktów zawodnika wybranego w danej rundzie.</p>${roundValue(an)}</div>
-      <div class="card"><h3>Punkty według krajów${anGLabel()}</h3><p class="muted small" style="margin:.2rem 0 .8rem">Ile punktów drużynom dali zawodnicy z danego kraju.</p>${nationPoints(an)}</div>
-    </div>
-    <div class="section grid-2">
-      <div class="card"><h3>Wiek a punkty${anGLabel()}</h3><p class="muted small" style="margin:.2rem 0 .8rem">Punkty zawodników z drużyn według wieku.</p>${agePoints(an)}</div>
-      <div class="card"><h3>Jeszcze bez punktów${anGLabel()}</h3><p class="muted small" style="margin:.2rem 0 .8rem">Zawodnicy, którzy nie dali drużynie ani punktu — także ci, którzy punktowali, siedząc na ławce.</p>${zeroes(ps, an)}</div>
-    </div>
-    <div class="section card pad0"><div class="card-head"><h3>Aktywność menedżerów</h3></div>${managerActivity(ps)}</div>`;
-}
 
 function seasonAnalytics(ps, played) {
   const src = {};
@@ -3643,6 +3840,7 @@ const actions = {
   weekend: (el) => { ui.weekend = el.dataset.v; render(); },
   wcGender: (el) => { ui.wcGender = el.dataset.v; render(); },
   anG: (el) => { ui.anG = el.dataset.v; LS.set('skoki-an-g', ui.anG); render(); },
+  anTab: (el) => { ui.anTab = el.dataset.v; LS.set('skoki-an-tab', ui.anTab); render(); },
   anMode: (el) => { ui.anMode = el.dataset.v; LS.set('skoki-an-mode', ui.anMode); render(); },
   strengthCard: () => { ui.strengthShown = !strengthShown(); LS.set('skoki-strength-open', ui.strengthShown); render(); },
   wcSeason: (el) => { ui.wcSeason = el.dataset.v; render(); },
