@@ -1178,3 +1178,21 @@ button.ttt-cell.pick:hover, button.ttt-cell.pick.sel { background: var(--accent-
 .dsjcanvas { position: relative; }
 .dsjblock { position: absolute; inset: 0; display: grid; place-items: end center; padding-bottom: 6%; background: rgba(0, 0, 0, .15); cursor: progress; }
 .dsjblock span { background: rgba(11, 18, 32, .85); color: #e5e7eb; padding: .5rem 1rem; border-radius: 999px; font-weight: 700; }
+
+/* Siła drużyn (strona główna) – zwijana */
+.strength-head { width: 100%; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: inherit; }
+.strength:not(.open) .strength-head { border-bottom: 0; }
+.strength-head .chev { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; color: var(--muted); transition: transform .15s; flex: none; }
+.strength-head:hover .chev { color: var(--accent); background: var(--accent-soft); }
+.strength.open .strength-head .chev { transform: rotate(90deg); color: var(--accent); }
+.strength-head .muted { text-align: right; }
+
+/* Analityka – przełączniki */
+.an-switch { display: flex; flex-wrap: wrap; gap: .6rem 1.4rem; align-items: center; margin-bottom: 1rem; }
+.an-sw { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.an-note { flex-basis: 100%; }
+.h2h th .avatar, .h2h th img { width: 26px; height: 26px; }
+.h2h td.num { min-width: 3rem; }
+@media (max-width: 560px) {
+  .an-switch .seg button { padding: .35rem .55rem; font-size: .8rem; }
+}
