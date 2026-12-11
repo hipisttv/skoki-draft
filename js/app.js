@@ -2423,7 +2423,7 @@ function skComp(prog, t, done) {
   const shown = done ? 10 : Math.min(10, prog.k.length + 1);
   const guesses = prog.k.map(skComp1).filter(Boolean);
   const head = ['Rok', 'Miejscowość', 'Kraj', 'Zawody', 'Skocznia'];
-  return `<p class="muted small" style="margin:.6rem 0">Jaki to konkurs? Jeden ze ${histComps.length} najsłynniejszych: igrzyska, mistrzostwa świata, MŚ w lotach i Turniej Czterech Skoczni${histComps.length ? ` (od ${skYear(histComps[0])} r.)` : ''}.
+  return `<p class="muted small" style="margin:.6rem 0">Jaki to konkurs? Jeden ze ${histComps.length} najsłynniejszych konkursów panów: igrzyska, mistrzostwa świata, MŚ w lotach i Turniej Czterech Skoczni${histComps.length ? ` (od ${skYear(histComps[0])} r.)` : ''}.
       Na start widać 10. miejsce, każda nietrafiona próba odsłania kolejnego zawodnika — zwycięzcę dopiero na koniec. Przy roku: <span class="skc close">blisko</span> = do 3 lat różnicy, ↑ szukany był później, ↓ wcześniej.</p>
     <div class="sk-comp">
       <div class="tablewrap"><table class="sk-top"><tbody>${t.top.map((x, i) => {

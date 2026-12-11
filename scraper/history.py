@@ -1,7 +1,7 @@
 """Jednorazowo: historyczne konkursy do gry „Konkurs dnia” (zgadnij zawody po top 10).
 
 Źródło: archiwum wyników Berkutschi. Bierze konkursy indywidualne igrzysk, MŚ, MŚ w lotach
-i Turnieju Czterech Skoczni, wybiera 150 najbardziej znanych i zapisuje ich top 10.
+i Turnieju Czterech Skoczni (tylko mężczyźni), wybiera 150 najbardziej znanych i zapisuje ich top 10.
 
     python scraper/history.py [--out data/history.json] [--from 1972]
 """
@@ -56,7 +56,7 @@ def main():
 
     allev = []
     for season in range(args.first, 2027):
-        rows = [r for r in season_list(season, list(KINDS)) if not r["team"] and r["gender"]]
+        rows = [r for r in season_list(season, list(KINDS)) if not r["team"] and r["gender"] == "M"]  # tylko panowie
         print(season, len(rows))
         allev += rows
         time.sleep(0.5)
