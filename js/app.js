@@ -24,6 +24,7 @@ let byId = {};
 let calendar = null;
 let standings = null;    // data/standings.json (końcowa klasyfikacja zeszłego sezonu)
 let hills = {};         // data/hills.json – zdjęcia skoczni z Wikimedia Commons
+let histComps = [];   // data/history.json – 150 znanych konkursów z historii (gra „Konkurs dnia”)
 let hilldata = {};      // data/hilldata.json – HS, punkt K i rekordy PŚ skoczni (z PDF FIS)
 let weekends = [];
 let results = {};        // raceId -> wyniki
@@ -164,12 +165,13 @@ async function loadData() {
     if (!r.ok) throw new Error(`${p}: ${r.status}`);
     return r.json();
   };
-  const [a, c, s, h, hd] = await Promise.all([get('athletes.json'), get('calendar.json'), get('standings.json').catch(() => null),
-    get('hills.json').catch(() => ({})), get('hilldata.json').catch(() => ({}))]);
+  const [a, c, s, h, hd, hc] = await Promise.all([get('athletes.json'), get('calendar.json'), get('standings.json').catch(() => null),
+    get('hills.json').catch(() => ({})), get('hilldata.json').catch(() => ({})), get('history.json').catch(() => null)]);
   profIndex = new Set(await get('profiles/index.json').catch(() => []));
   profSummary = await get('profiles/summary.json').catch(() => ({}));
   const legends = await get('legends.json').catch(() => ({}));
   hills = h || {};
+  histComps = hc?.competitions || [];
   hilldata = hd || {};
   athletes = a.athletes;
   athSeason = a.season;
@@ -2115,6 +2117,7 @@ function cpuSchedule() {
 
 const SK_A_MAX = 8;
 const SK_H_MAX = 6;
+const SK_K_MAX = 10;
 const skDay = () => today();
 // FNV-1a – ten sam dzień daje tę samą zagadkę na każdym urządzeniu
 function skHash(str) {
@@ -2158,6 +2161,8 @@ function skPick(kind, poolFn, keyOf, window, day = skDay()) {
 }
 const skTargetA = () => skPick('skoczek', skPool, (a) => a.id, 30);
 const skTargetH = () => skPick('skocznia', skHills, (h) => h, 14);
+// Konkurs dnia: jeden ze 150 znanych konkursów, bez powtórki przez 120 dni
+const skTargetK = () => skPick('konkurs', () => histComps, (c) => c.id, 120);
 const skLabel = (a) => { const n = prettyName(a.name); return `${n.first} ${n.last.toUpperCase()} · ${a.nation}${a.retired ? ' (emeryt)' : ''}`; };
 const skKey = () => `skokdle-${SK_SEED}-${skDay()}`;
 // Postęp dnia: zapisany na koncie gracza w bazie ligi (ga/gh = próby), kopia w przeglądarce.
@@ -2167,7 +2172,7 @@ function skLoad() {
   const m = me();
   const srv = m && state.skokdle?.[skDay()]?.[m.id];
   const pick = (a, b) => ((a || []).length >= (b || []).length ? a || [] : b || []);
-  return { a: [...pick(srv?.ga, local.a)], h: [...pick(srv?.gh, local.h)] };
+  return { a: [...pick(srv?.ga, local.a)], h: [...pick(srv?.gh, local.h)], k: [...pick(srv?.gk, local.k)] };
 }
 function skSave(prog) {
   LS.set(skKey(), prog);
@@ -2176,18 +2181,21 @@ function skSave(prog) {
   const day = skDay();
   const tA = skTargetA();
   const tH = skTargetH();
+  const tK = skTargetK();
   const res = (list, hit, max) => (list.includes(hit) ? list.indexOf(hit) + 1 : list.length >= max ? 'x' : undefined);
   save((s) => {
     s.skokdle = s.skokdle || {};
     // listy prób trzymamy tylko z dzisiaj – do rankingu wystarczy wynik (a/h)
-    for (const [d, byP] of Object.entries(s.skokdle)) if (d !== day && byP[m.id]) { delete byP[m.id].ga; delete byP[m.id].gh; }
+    for (const [d, byP] of Object.entries(s.skokdle)) if (d !== day && byP[m.id]) { delete byP[m.id].ga; delete byP[m.id].gh; delete byP[m.id].gk; }
     const d = (s.skokdle[day] = s.skokdle[day] || {});
     const cur = d[m.id] || {};
-    const next = { ...cur, ga: prog.a, gh: prog.h };
+    const next = { ...cur, ga: prog.a, gh: prog.h, gk: prog.k };
     const a = res(prog.a, tA?.id, SK_A_MAX);
     const h = res(prog.h, tH, SK_H_MAX);
     if (a !== undefined) next.a = a; else delete next.a;
     if (h !== undefined) next.h = h; else delete next.h;
+    const k = res(prog.k, tK?.id, SK_K_MAX);
+    if (k !== undefined) next.k = k; else delete next.k;
     d[m.id] = next;
     return s;
   });
@@ -2227,16 +2235,18 @@ function skokdleCard() {
   const tH = skTargetH();
   const doneA = prog.a.includes(tA?.id) || prog.a.length >= SK_A_MAX;
   const doneH = prog.h.includes(tH) || prog.h.length >= SK_H_MAX;
+  const tK = skTargetK();
+  const doneK = prog.k.includes(tK?.id) || prog.k.length >= SK_K_MAX;
   const solvers = state.skokdle?.[skDay()] || {};
-  const solved = Object.entries(solvers).filter(([pid, v]) => P(pid) && (v.a || v.h));
+  const solved = Object.entries(solvers).filter(([pid, v]) => P(pid) && (v.a || v.h || v.k));
   return `<div class="card skok">
     <div class="sk-head"><div><h2>🎯 Skokdle</h2><div class="muted">Codzienna zagadka · ${fmtLong(skDay())} · nowa o północy</div></div>
-      <div class="seg">${[['a', 'Skoczek dnia', doneA], ['h', 'Skocznia dnia', doneH], ['r', '🏆 Ranking', false]].map(([k, l, d]) =>
+      <div class="seg">${[['a', 'Skoczek dnia', doneA], ['h', 'Skocznia dnia', doneH], ...(histComps.length ? [['k', 'Konkurs dnia', doneK]] : []), ['r', '🏆 Ranking', false]].map(([k, l, d]) =>
         `<button data-action="skTab" data-v="${k}" class="${tab === k ? 'on' : ''}">${l}${d ? ' ✓' : ''}</button>`).join('')}</div>
       <button class="sk-close" data-action="skToggle" title="Zamknij (Esc)" aria-label="Zamknij Skokdle">✕</button></div>
-    ${tab === 'a' ? skAthlete(prog, tA, doneA) : tab === 'h' ? skHill(prog, tH, doneH) : skRanking()}
+    ${tab === 'a' ? skAthlete(prog, tA, doneA) : tab === 'h' ? skHill(prog, tH, doneH) : tab === 'k' ? skComp(prog, tK, doneK) : skRanking()}
     ${solved.length ? `<div class="sk-solvers"><span class="muted xs">Dziś w lidze:</span>${solved.map(([pid, v]) => `<span class="chip">${avatar(P(pid), 'sm')}${esc(P(pid).name)}
-      ${v.a ? `<b>🧑 ${v.a === 'x' ? '✗' : `${v.a}/${SK_A_MAX}`}</b>` : ''}${v.h ? `<b>🏔 ${v.h === 'x' ? '✗' : `${v.h}/${SK_H_MAX}`}</b>` : ''}</span>`).join('')}</div>` : ''}
+      ${v.a ? `<b>🧑 ${v.a === 'x' ? '✗' : `${v.a}/${SK_A_MAX}`}</b>` : ''}${v.h ? `<b>🏔 ${v.h === 'x' ? '✗' : `${v.h}/${SK_H_MAX}`}</b>` : ''}${v.k ? `<b>🏆 ${v.k === 'x' ? '✗' : `${v.k}/${SK_K_MAX}`}</b>` : ''}</span>`).join('')}</div>` : ''}
   </div>`;
 }
 
@@ -2250,7 +2260,8 @@ function skBubble() {
   const prog = skLoad();
   const tA = skTargetA();
   const tH = skTargetH();
-  const left = (prog.a.includes(tA?.id) || prog.a.length >= SK_A_MAX ? 0 : 1) + (prog.h.includes(tH) || prog.h.length >= SK_H_MAX ? 0 : 1);
+  const left = (prog.a.includes(tA?.id) || prog.a.length >= SK_A_MAX ? 0 : 1) + (prog.h.includes(tH) || prog.h.length >= SK_H_MAX ? 0 : 1)
+    + (!histComps.length || prog.k.includes(skTargetK()?.id) || prog.k.length >= SK_K_MAX ? 0 : 1);
   return `<button class="skfab" data-action="skToggle" title="Skokdle — codzienna zagadka">🎯<span>Zagraj w codzienną grę</span>${left ? `<b class="skfab-n">${left}</b>` : '<b class="skfab-ok">✓</b>'}</button>`;
 }
 
@@ -2260,18 +2271,19 @@ function skRanking() {
   const all = state.skokdle || {};
   const days = Object.keys(all).sort();
   const rows = state.participants.map((p) => {
-    const r = { p, pts: 0, a: 0, h: 0, played: 0, tries: [], streak: 0, best: 0 };
+    const r = { p, pts: 0, a: 0, h: 0, k: 0, played: 0, tries: [], streak: 0, best: 0 };
     let run = 0;
     let prev = null;
     for (const d of days) {
       const v = all[d][p.id];
-      if (!v || (!v.a && !v.h)) continue;
+      if (!v || (!v.a && !v.h && !v.k)) continue;
       r.played++;
       if (typeof v.a === 'number') { r.a++; r.tries.push(v.a); }
       if (typeof v.h === 'number') { r.h++; r.tries.push(v.h); }
-      r.pts += skPts(v.a, SK_A_MAX) + skPts(v.h, SK_H_MAX);
+      if (typeof v.k === 'number') { r.k++; r.tries.push(v.k); }
+      r.pts += skPts(v.a, SK_A_MAX) + skPts(v.h, SK_H_MAX) + skPts(v.k, SK_K_MAX);
       // seria: kolejne dni z co najmniej jedną odgadniętą zagadką
-      const solved = typeof v.a === 'number' || typeof v.h === 'number';
+      const solved = typeof v.a === 'number' || typeof v.h === 'number' || typeof v.k === 'number';
       const next = prev && (new Date(d + 'T12:00:00') - new Date(prev + 'T12:00:00')) / 864e5 === 1;
       run = solved ? (next ? run + 1 : 1) : 0;
       if (solved) prev = d; else prev = null;
@@ -2283,14 +2295,14 @@ function skRanking() {
     r.avg = r.tries.length ? r.tries.reduce((t, x) => t + x, 0) / r.tries.length : null;
     return r;
   }).sort((a, b) => b.pts - a.pts || (a.avg ?? 99) - (b.avg ?? 99));
-  if (!days.length) return '<div class="empty" style="padding:1.5rem">Jeszcze nikt nie zagrał. Zgadnij dzisiejszego skoczka i skocznię, żeby wskoczyć do rankingu!</div>';
-  return `<p class="muted small" style="margin:.6rem 0">Punkty za szybkość: skoczek ${SK_A_MAX} pkt za trafienie w 1. próbie … 1 pkt w ${SK_A_MAX}., skocznia ${SK_H_MAX} … 1. Seria = dni z rzędu z odgadniętą zagadką.</p>
+  if (!days.length) return '<div class="empty" style="padding:1.5rem">Jeszcze nikt nie zagrał. Zgadnij dzisiejszego skoczka, skocznię albo konkurs, żeby wskoczyć do rankingu!</div>';
+  return `<p class="muted small" style="margin:.6rem 0">Punkty za szybkość: skoczek ${SK_A_MAX} pkt za trafienie w 1. próbie … 1 pkt w ${SK_A_MAX}., skocznia ${SK_H_MAX} … 1, konkurs ${SK_K_MAX} … 1. Seria = dni z rzędu z odgadniętą zagadką.</p>
     <div class="tablewrap"><table>
-      <thead><tr><th class="num">#</th><th>Gracz</th><th class="num">Punkty</th><th class="num">🧑 Skoczkowie</th><th class="num">🏔 Skocznie</th><th class="num hide-sm">Śr. prób</th><th class="num">🔥 Seria</th><th class="num hide-sm">Najdłuższa</th></tr></thead>
+      <thead><tr><th class="num">#</th><th>Gracz</th><th class="num">Punkty</th><th class="num">🧑 Skoczkowie</th><th class="num">🏔 Skocznie</th><th class="num">🏆 Konkursy</th><th class="num hide-sm">Śr. prób</th><th class="num">🔥 Seria</th><th class="num hide-sm">Najdłuższa</th></tr></thead>
       <tbody>${rows.map((x, i) => `<tr class="${x.p.id === me()?.id ? 'mine' : ''}">
         <td class="rank">${x.pts && i < 3 ? `<span class="medal m${i + 1}">${i + 1}</span>` : i + 1}</td>
         <td>${owner(x.p.id)}<div class="muted xs">${esc(x.p.name)} · ${x.played} ${pl(x.played, 'dzień', 'dni', 'dni')} gry</div></td>
-        <td class="pts">${x.pts}</td><td class="num">${x.a}</td><td class="num">${x.h}</td>
+        <td class="pts">${x.pts}</td><td class="num">${x.a}</td><td class="num">${x.h}</td><td class="num">${x.k}</td>
         <td class="num hide-sm">${fmt1(x.avg)}</td><td class="num">${x.streak ? `<b>${x.streak}</b>` : '<span class="muted">0</span>'}</td><td class="num hide-sm">${x.best}</td></tr>`).join('')}</tbody>
     </table></div>`;
 }
@@ -2382,6 +2394,78 @@ function skHill(prog, t, done) {
     </div>`;
 }
 
+// ---------------------------------------------------------------- Konkurs dnia
+// Zgadnij znany konkurs z historii (igrzyska, MŚ, MŚ w lotach, TCS) po top 10. Na start widać 10. miejsce,
+// każda nietrafiona próba odsłania kolejnego zawodnika – zwycięzcę dopiero przy ostatniej próbie.
+const SK_KIND = { IO: 'Igrzyska olimpijskie', 'MŚ': 'Mistrzostwa świata', 'MŚL': 'MŚ w lotach', TCS: 'Turniej Czterech Skoczni' };
+const skComp1 = (id) => histComps.find((c) => c.id === id);
+const skYear = (c) => Number(c.date.slice(0, 4));
+// etykieta do podpowiedzi; gdy rok i miejscowość się powtarzają (np. dwa konkursy TCS w Bischofshofen 2021) – z dniem
+function skCompLabel(c) {
+  const twin = histComps.some((x) => x !== c && x.place === c.place && skYear(x) === skYear(c) && x.kind === c.kind && x.hill === c.hill && x.gender === c.gender);
+  return `${twin ? `${c.date.slice(8, 10)}.${c.date.slice(5, 7)}.` : ''}${skYear(c)} ${c.place} · ${c.kind} · skocznia ${c.hill}${c.gender === 'W' ? ' · kobiety' : ''}`;
+}
+function skRowK(g, t) {
+  return [
+    { ...skCmp(skYear(g), skYear(t), (a, b) => Math.abs(a - b) <= 3), v: skYear(g) },
+    { c: g.place === t.place ? 'ok' : 'bad', v: esc(g.place) },
+    { c: g.nation === t.nation ? 'ok' : 'bad', v: `${flag(g.nation)}${esc(g.nation)}` },
+    { c: g.kind === t.kind ? 'ok' : 'bad', v: esc(g.kind) },
+    { c: g.hill === t.hill ? 'ok' : 'bad', v: esc(g.hill) },
+  ];
+}
+const skHistName = (n) => { const [last, first = ''] = n.split(','); return `${esc(first.trim())} <b>${esc(last.trim().toUpperCase())}</b>`; };
+const skNum = (v) => (v == null ? '' : v.toLocaleString('pl-PL', { maximumFractionDigits: 1 }));
+
+function skComp(prog, t, done) {
+  if (!t) return '<p class="muted">Brak konkursów.</p>';
+  const won = prog.k.includes(t.id);
+  const shown = done ? 10 : Math.min(10, prog.k.length + 1);
+  const guesses = prog.k.map(skComp1).filter(Boolean);
+  const head = ['Rok', 'Miejscowość', 'Kraj', 'Zawody', 'Skocznia'];
+  return `<p class="muted small" style="margin:.6rem 0">Jaki to konkurs? Jeden ze ${histComps.length} najsłynniejszych: igrzyska, mistrzostwa świata, MŚ w lotach i Turniej Czterech Skoczni${histComps.length ? ` (od ${skYear(histComps[0])} r.)` : ''}.
+      Na start widać 10. miejsce, każda nietrafiona próba odsłania kolejnego zawodnika — zwycięzcę dopiero na koniec. Przy roku: <span class="skc close">blisko</span> = do 3 lat różnicy, ↑ szukany był później, ↓ wcześniej.</p>
+    <div class="sk-comp">
+      <div class="tablewrap"><table class="sk-top"><tbody>${t.top.map((x, i) => {
+        const vis = i >= 10 - shown;
+        return `<tr class="${vis ? (i === 10 - shown && !done ? 'new' : '') : 'hid'}"><td class="rank">${x.rank}.</td>
+          <td>${vis ? skHistName(x.name) : '<span class="muted">? ? ?</span>'}</td><td>${vis ? `${flag(x.nation)}<span class="muted xs">${esc(x.nation)}</span>` : ''}</td>
+          <td class="num hide-sm muted small">${vis && x.jumps?.length ? x.jumps.map((j) => `${skNum(j)} m`).join(' · ') : ''}</td>
+          <td class="num"><b>${vis ? skNum(x.total) : ''}</b></td></tr>`;
+      }).join('')}</tbody></table></div>
+      ${done ? `<div class="sk-done ${won ? 'win' : 'lose'}"><div><div class="eyebrow">${won ? `Brawo! Zgadnięte w ${prog.k.length}/${SK_K_MAX}` : 'Tym razem się nie udało'}</div>
+          <div class="sk-name">${flag(t.nation)} <b>${esc(t.place)}</b> ${skYear(t)}</div>
+          <div class="muted small">${SK_KIND[t.kind] || esc(t.kind)}${t.gender === 'W' ? ' kobiet' : ''} · ${fmtLong(t.date)} · skocznia ${esc(t.hill)}${t.hs ? ` HS${t.hs}` : ''}</div></div>
+          <button class="sm" data-action="skShare" data-v="k">${icon('upload')}Udostępnij wynik</button></div>`
+        : `<form data-form="skokK" class="sk-form" autocomplete="off">
+          <input id="sk-gk" name="g" list="sk-comps" placeholder="Rok albo miejscowość, np. 2010 Whistler…" required>
+          <datalist id="sk-comps">${histComps.map((c) => `<option value="${esc(skCompLabel(c))}"></option>`).join('')}</datalist>
+          <button class="primary" type="submit">Zgadnij</button><span class="muted small">${SK_K_MAX - prog.k.length} prób</span><div class="formerr"></div></form>`}
+    </div>
+    ${guesses.length ? `<div class="tablewrap"><table class="sk-table"><thead><tr><th class="hide-sm">Konkurs</th>${head.map((h) => `<th>${h}</th>`).join('')}</tr></thead>
+      <tbody>${guesses.slice().reverse().map((g) => `<tr><td class="small hide-sm">${esc(skCompLabel(g))}</td>${skRowK(g, t).map((c) =>
+        `<td><span class="skc ${c.c}">${c.v}${c.arrow ? ` <i>${c.arrow}</i>` : ''}</span></td>`).join('')}</tr>`).join('')}</tbody></table></div>` : ''}`;
+}
+
+function skGuessK(text, err) {
+  const prog = skLoad();
+  const t = skTargetK();
+  if (!t || prog.k.includes(t.id) || prog.k.length >= SK_K_MAX) return;
+  const q = skNorm(text);
+  let hit = histComps.find((c) => skNorm(skCompLabel(c)) === q);
+  if (!hit) {
+    const cands = histComps.filter((c) => skNorm(skCompLabel(c)).includes(q));
+    if (cands.length === 1) [hit] = cands;
+    else return err(cands.length ? 'Kilka konkursów pasuje — wybierz z listy podpowiedzi' : 'Nie ma takiego konkursu na liście');
+  }
+  if (prog.k.includes(hit.id)) return err('Ten już był');
+  prog.k.push(hit.id);
+  skSave(prog);
+  skClear();
+  if (hit.id === t.id) { toast(`Brawo! Konkurs dnia odgadnięty w ${prog.k.length} ${pl(prog.k.length, 'próbie', 'próbach', 'próbach')}`, 'ok'); }
+  render();
+}
+
 // po próbie czyścimy pole, żeby kolejne nazwisko nie doklejało się do poprzedniego
 const skClear = () => document.querySelectorAll('.sk-form input[name=g]').forEach((i) => { i.value = ''; });
 
@@ -2430,6 +2514,13 @@ function skShareText(kind) {
     const rows = prog.a.map((id) => skRow(byId[id], t).map((c) => sq[c.c]).join('')).join('\n');
     return `🎯 Skokdle ${d} · skoczek ${won ? prog.a.length : 'X'}/${SK_A_MAX}\n${rows}\n${location.origin}${location.pathname}`;
   }
+  if (kind === 'k') {
+    const t = skTargetK();
+    const won = prog.k.includes(t.id);
+    const sq = { ok: '🟩', close: '🟨', bad: '⬛' };
+    const rows = prog.k.map((id) => skRowK(skComp1(id), t).map((c) => sq[c.c]).join('')).join('\n');
+    return `🎯 Skokdle ${d} · konkurs ${won ? prog.k.length : 'X'}/${SK_K_MAX}\n${rows}\n${location.origin}${location.pathname}`;
+  }
   const t = skTargetH();
   const won = prog.h.includes(t);
   return `🎯 Skokdle ${d} · skocznia ${won ? prog.h.length : 'X'}/${SK_H_MAX}\n${prog.h.map((x) => (x === t ? '🟩' : '⬛')).join('')}\n${location.origin}${location.pathname}`;
@@ -2439,13 +2530,15 @@ function skShareText(kind) {
 const SK_COL = { ok: '#1f9d55', close: '#e3b008', bad: '#c53030', empty: '#1c2a40' };
 async function skShareImage(kind) {
   const prog = skLoad();
-  const isA = kind === 'a';
-  const t = isA ? skTargetA() : skTargetH();
-  const tries = isA ? prog.a : prog.h;
-  const max = isA ? SK_A_MAX : SK_H_MAX;
+  // isA = siatka cech (skoczek i konkurs), skocznia = paski trafiona / pudło
+  const isA = kind !== 'h';
+  const isK = kind === 'k';
+  const t = kind === 'a' ? skTargetA() : isK ? skTargetK() : skTargetH();
+  const tries = kind === 'a' ? prog.a : isK ? prog.k : prog.h;
+  const max = kind === 'a' ? SK_A_MAX : isK ? SK_K_MAX : SK_H_MAX;
   const won = isA ? tries.includes(t.id) : tries.includes(t);
-  const head = isA ? ['Płeć', 'Status', 'Kraj', 'Wiek', 'Punkty', 'Miejsce'] : [];
-  const rows = isA ? tries.map((id) => skRow(byId[id], t)) : tries.map((x) => [{ c: x === t ? 'ok' : 'bad' }]);
+  const head = isK ? ['Rok', 'Miejsce', 'Kraj', 'Zawody', 'Skocznia'] : isA ? ['Płeć', 'Status', 'Kraj', 'Wiek', 'Punkty', 'Miejsce'] : [];
+  const rows = isK ? tries.map((id) => skRowK(skComp1(id), t)) : isA ? tries.map((id) => skRow(byId[id], t)) : tries.map((x) => [{ c: x === t ? 'ok' : 'bad' }]);
   const W = 1080; const pad = 70;
   const cols = isA ? head.length : 1;
   const gap = 14;
@@ -2468,7 +2561,7 @@ async function skShareImage(kind) {
   g.fillStyle = '#fff'; g.font = `800 92px ${FD}`; g.textBaseline = 'alphabetic';
   g.fillText('SKOKDLE', pad + (logo ? 120 : 0), 140);
   g.fillStyle = '#9fb3d1'; g.font = `500 34px ${FB}`;
-  g.fillText(`${isA ? 'Skoczek dnia' : 'Skocznia dnia'} · ${fmtLong(skDay())}`, pad, 215);
+  g.fillText(`${isK ? 'Konkurs dnia' : isA ? 'Skoczek dnia' : 'Skocznia dnia'} · ${fmtLong(skDay())}`, pad, 215);
   g.font = `800 62px ${FD}`;
   g.fillStyle = won ? '#3ddc84' : '#ff6b6b';
   g.fillText(won ? `Zgadnięte w ${tries.length}/${max}` : `Nie tym razem · X/${max}`, pad, 290);
@@ -2501,7 +2594,7 @@ async function skShareImage(kind) {
 async function skShareDialog(kind) {
   const blob = await skShareImage(kind);
   const text = skShareText(kind);
-  const name = `skokdle-${skDay()}-${kind === 'a' ? 'skoczek' : 'skocznia'}.png`;
+  const name = `skokdle-${skDay()}-${({ a: 'skoczek', h: 'skocznia', k: 'konkurs' })[kind]}.png`;
   const file = new File([blob], name, { type: 'image/png' });
   const url = URL.createObjectURL(blob);
   const canShare = !!navigator.canShare?.({ files: [file] });
@@ -3621,6 +3714,7 @@ const forms = {
   },
   async skokA(f, err) { skGuessA(f.g, err); },
   async skokH(f, err) { skGuessH(f.g, err); },
+  async skokK(f, err) { skGuessK(f.g, err); },
   async create(f, err) {
     if (!USER_RE.test(f.user.trim())) return err('Login: 3–20 znaków, litery, cyfry, kropka, myślnik lub podkreślnik');
     if (f.pass.length < 6) return err('Hasło musi mieć co najmniej 6 znaków');

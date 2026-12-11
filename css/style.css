@@ -793,6 +793,14 @@ a.race.has-res:hover .go { background: var(--accent); color: var(--accent-ink); 
 .sk-solvers .chip b { margin-left: .25rem; }
 .sk-pre { background: var(--card-2); padding: .7rem; border-radius: 8px; white-space: pre-wrap; font-size: .9rem; }
 @media (max-width: 760px) { .sk-hill { grid-template-columns: 1fr; } }
+.sk-comp { margin-bottom: .4rem; }
+.sk-top { width: 100%; margin-bottom: .9rem; }
+.sk-top td { padding: .28rem .5rem; border-bottom: 1px solid var(--line); }
+.sk-top td.rank { width: 2.4rem; font-weight: 800; color: var(--muted); }
+.sk-top tr.hid td { background: var(--card-2); }
+.sk-top tr.hid td:nth-child(2) { letter-spacing: .3em; }
+.sk-top tr.new td { background: var(--warn-soft); }
+.sk-top .fi, .sk-top .flag { margin-right: .3rem; }
 .sk-hint { display: inline-flex; align-items: center; gap: .35rem; padding: .3rem .7rem; border-radius: 999px; background: var(--warn-soft); color: var(--warn); font-weight: 700; font-size: .82rem; white-space: nowrap; }
 .sk-hint .flag { display: inline-block; }
 
@@ -839,6 +847,7 @@ a.race.has-res:hover .go { background: var(--accent); color: var(--accent-ink); 
   font-size: clamp(13px, .55vw + 9px, 19px);
 }
 .skwin > .skok { margin: 0; height: 100%; overflow: auto; border-radius: 18px; padding: 1.1em 1.3em 1.3em; display: flex; flex-direction: column; }
+.skwin > .skok > *, .skwin .sk-comp > * { flex-shrink: 0; }
 .sk-head { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: .6em 1em; padding-bottom: .9em; margin-bottom: .3em; border-bottom: 1px solid var(--line); }
 .sk-head h2 { font-size: 1.5em; margin: 0; }
 .sk-head .muted { font-size: .8em; }
