@@ -3,7 +3,7 @@
 Źródło: archiwum wyników Berkutschi. Bierze konkursy indywidualne igrzysk, MŚ, MŚ w lotach
 i Turnieju Czterech Skoczni (tylko mężczyźni), wybiera 150 najbardziej znanych i zapisuje ich top 10.
 
-    python scraper/history.py [--out data/history.json] [--from 1972]
+    python scraper/history.py [--out data/history.json] [--from 2000]
 """
 import argparse
 import html
@@ -50,13 +50,14 @@ def hill_kind(hs):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="data/history.json")
-    ap.add_argument("--from", dest="first", type=int, default=1972)
+    ap.add_argument("--from", dest="first", type=int, default=2000)
     ap.add_argument("--n", type=int, default=150)
+    ap.add_argument("--since", default="2000-01-01", help="najstarsza data konkursu")
     args = ap.parse_args()
 
     allev = []
     for season in range(args.first, 2027):
-        rows = [r for r in season_list(season, list(KINDS)) if not r["team"] and r["gender"] == "M"]  # tylko panowie
+        rows = [r for r in season_list(season, list(KINDS)) if not r["team"] and r["gender"] == "M" and r["date"] >= args.since]  # tylko panowie
         print(season, len(rows))
         allev += rows
         time.sleep(0.5)
