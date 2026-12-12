@@ -319,19 +319,33 @@ def main():
                 by_codex[(int(race["codex"]), race["gender"])] = (ev, race)
             else:
                 print(f"  {race['date']} {ev['place']} kwalifikacje {race['gender']}: brak codexu FIS – pomijam")
-        for ch in live_channels() if by_codex else []:
+        # kanały z programów weekendu + kanał o numerze codexu kwalifikacji (bywa niepodpięty do programu
+        # i bez opisu zawodów – np. kwalifikacje panów w Titisee-Neustadt 12.12.2026)
+        chans = live_channels() if by_codex else []
+        chans += [str(c) for c, _ in by_codex if str(c) not in chans]
+        for ch in chans:
+            if not by_codex:
+                break
             d = get(f"{LIVE}/events/{ch}.json", as_json=True)
             info = d.get("event") or {}
-            gender = {"men": "M", "ladies": "W"}.get(info.get("gender"))
+            data = d.get("data") or {}
+            rinfo = data.get("raceinfo") or {}
+            gender = {"men": "M", "ladies": "W"}.get(info.get("gender")) or rinfo.get("gender")
             codes = [int(c) for c in re.findall(r"\d+", str(info.get("fiscodex", "")))]
+            if not codes and rinfo.get("discipline") == "Q" and ch.isdigit():
+                codes = [int(ch)]
             hit = next(((c, by_codex[(c, gender)]) for c in codes if (c, gender) in by_codex), None)
             if not hit:
                 continue
             ev, race = hit[1]
-            if not quali_done(d.get("data") or {}):
+            q = get(f"{LIVE}/events/{ch}/results.json?round=q", as_json=True) if "q" in (data.get("available_states") or []) else []
+            q = q if isinstance(q, list) else []
+            # koniec: komunikat relacji, dzień po kwalifikacjach albo komplet wyników z listy startowej
+            bibs = {str(j.get("bib")) for j in (data.get("startlist") or {}).get("jumpers") or []}
+            full = bool(bibs) and bibs <= {str(r.get("bib")) for r in q}
+            if not (quali_done(data) or (q and race["date"] < today.isoformat()) or full):
                 print(f"  {race['date']} {ev['place']} kwalifikacje {race['gender']}: jeszcze trwają")
                 continue
-            q = get(f"{LIVE}/events/{ch}/results.json?round=q", as_json=True)
             rows = [{"name": r["name"], "nation": (r.get("nation") or "").upper(),
                      "rank": None if r.get("dq") or r.get("dns") else r.get("final_rank"),
                      "jumps": [r["length1"]] if r.get("length1") else [], "total": r.get("total")}
