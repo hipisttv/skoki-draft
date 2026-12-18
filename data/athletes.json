@@ -15079,6 +15079,39 @@
    "wcRank": null,
    "coc": 0,
    "gp": 0
+  },
+  {
+   "id": "bk-nazarov-mikhail",
+   "name": "NAZAROV Mikhail",
+   "nation": "AIN",
+   "gender": "M",
+   "born": null,
+   "wc": 0,
+   "wcRank": null,
+   "coc": 0,
+   "gp": 0
+  },
+  {
+   "id": "bk-sadreev-danil",
+   "name": "SADREEV Danil",
+   "nation": "AIN",
+   "gender": "M",
+   "born": null,
+   "wc": 0,
+   "wcRank": null,
+   "coc": 0,
+   "gp": 0
+  },
+  {
+   "id": "bk-bazhenov-aleksandr",
+   "name": "BAZHENOV Aleksandr",
+   "nation": "AIN",
+   "gender": "M",
+   "born": null,
+   "wc": 0,
+   "wcRank": null,
+   "coc": 0,
+   "gp": 0
   }
  ]
 }
