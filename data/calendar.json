@@ -1,6 +1,6 @@
 {
  "season": 2027,
- "updated": "2026-12-18T17:02:20+00:00",
+ "updated": "2026-12-19T09:46:01+00:00",
  "events": [
   {
    "id": "63024",
@@ -4620,7 +4620,212 @@
      "category": "WC",
      "gender": "W",
      "team": false,
-     "cancelled": false
+     "cancelled": false,
+     "startlist": {
+      "kind": "Start List 1st Round",
+      "list": [
+       {
+        "id": "197320",
+        "name": "KOMAR Katra",
+        "nation": "SLO"
+       },
+       {
+        "id": "173114",
+        "name": "GOERLICH Luisa",
+        "nation": "GER"
+       },
+       {
+        "id": "263677",
+        "name": "THOMAS COUTURAUD Marie",
+        "nation": "FRA"
+       },
+       {
+        "id": "262120",
+        "name": "SCHARFENBERG Anna-Fay",
+        "nation": "GER"
+       },
+       {
+        "id": "180411",
+        "name": "STROEM Anna Odine",
+        "nation": "NOR"
+       },
+       {
+        "id": "221320",
+        "name": "ZANITZER Martina",
+        "nation": "ITA"
+       },
+       {
+        "id": "262220",
+        "name": "INGOLIC Mia",
+        "nation": "SLO"
+       },
+       {
+        "id": "254748",
+        "name": "KOVACIC Maja",
+        "nation": "SLO"
+       },
+       {
+        "id": "97562",
+        "name": "SEYFARTH Juliane",
+        "nation": "GER"
+       },
+       {
+        "id": "245487",
+        "name": "LOUTITT Alexandria",
+        "nation": "CAN"
+       },
+       {
+        "id": "193107",
+        "name": "PINKELNIG Eva",
+        "nation": "AUT"
+       },
+       {
+        "id": "212446",
+        "name": "MUEHLBACHER Julia",
+        "nation": "AUT"
+       },
+       {
+        "id": "185807",
+        "name": "VODAN Nika",
+        "nation": "SLO"
+       },
+       {
+        "id": "262118",
+        "name": "HOLZ Alvine",
+        "nation": "GER"
+       },
+       {
+        "id": "276236",
+        "name": "THURE Oosa",
+        "nation": "FIN"
+       },
+       {
+        "id": "251757",
+        "name": "BODLAJ Taja",
+        "nation": "SLO"
+       },
+       {
+        "id": "211536",
+        "name": "ULRICHOVA Klara",
+        "nation": "CZE"
+       },
+       {
+        "id": "258828",
+        "name": "JOHNSON Josie",
+        "nation": "USA"
+       },
+       {
+        "id": "201632",
+        "name": "MALSINER Jessica",
+        "nation": "ITA"
+       },
+       {
+        "id": "227480",
+        "name": "ARNET Sina",
+        "nation": "SUI"
+       },
+       {
+        "id": "253136",
+        "name": "SATO Yuzuki",
+        "nation": "JPN"
+       },
+       {
+        "id": "261708",
+        "name": "MATTILA Sofia",
+        "nation": "FIN"
+       },
+       {
+        "id": "153102",
+        "name": "TAKANASHI Sara",
+        "nation": "JPN"
+       },
+       {
+        "id": "222153",
+        "name": "PREVC Nika",
+        "nation": "SLO"
+       },
+       {
+        "id": "188722",
+        "name": "PAGNIER Josephine",
+        "nation": "FRA"
+       },
+       {
+        "id": "183861",
+        "name": "REISCH Agnes",
+        "nation": "GER"
+       },
+       {
+        "id": "270906",
+        "name": "MIDTSKOGEN Ingvild Synnoeve",
+        "nation": "NOR"
+       },
+       {
+        "id": "236278",
+        "name": "BJOERSETH Thea Minyan",
+        "nation": "NOR"
+       },
+       {
+        "id": "261055",
+        "name": "KAPUSTIKOVA Kira Maria",
+        "nation": "SVK"
+       },
+       {
+        "id": "201394",
+        "name": "WESTMAN Frida",
+        "nation": "SWE"
+       },
+       {
+        "id": "234928",
+        "name": "HANSEN Gyda Westvold",
+        "nation": "NOR"
+       },
+       {
+        "id": "159620",
+        "name": "SETO Yuka",
+        "nation": "JPN"
+       },
+       {
+        "id": "226380",
+        "name": "WIEGELE Hannah",
+        "nation": "AUT"
+       },
+       {
+        "id": "189072",
+        "name": "FETTNER Lisa",
+        "nation": "AUT"
+       },
+       {
+        "id": "161100",
+        "name": "RAUTIONAHO Jenny",
+        "nation": "FIN"
+       },
+       {
+        "id": "223150",
+        "name": "TRAASERUD Heidi Dyhre",
+        "nation": "NOR"
+       },
+       {
+        "id": "227274",
+        "name": "KVANDAL Eirin Maria",
+        "nation": "NOR"
+       },
+       {
+        "id": "203125",
+        "name": "STRATE Abigail",
+        "nation": "CAN"
+       },
+       {
+        "id": "134975",
+        "name": "ITO Yuki",
+        "nation": "JPN"
+       },
+       {
+        "id": "174083",
+        "name": "MARUYAMA Nozomi",
+        "nation": "JPN"
+       }
+      ]
+     }
     },
     {
      "id": "7815",
@@ -4631,7 +4836,262 @@
      "category": "WC",
      "gender": "M",
      "team": false,
-     "cancelled": false
+     "cancelled": false,
+     "startlist": {
+      "kind": "Start List 1st Round",
+      "list": [
+       {
+        "id": "973",
+        "name": "AMMANN Simon",
+        "nation": "SUI"
+       },
+       {
+        "id": "204197",
+        "name": "IMHOF Remo",
+        "nation": "SUI"
+       },
+       {
+        "id": "174244",
+        "name": "WELLINGER Andreas",
+        "nation": "GER"
+       },
+       {
+        "id": "128281",
+        "name": "ZNISZCZOL Aleksander",
+        "nation": "POL"
+       },
+       {
+        "id": "128286",
+        "name": "KRAFT Stefan",
+        "nation": "AUT"
+       },
+       {
+        "id": "238368",
+        "name": "VAGUL Kaimar",
+        "nation": "EST"
+       },
+       {
+        "id": "128621",
+        "name": "GEIGER Karl",
+        "nation": "GER"
+       },
+       {
+        "id": "bk-nazarov-mikhail",
+        "name": "NAZAROV Mikhail",
+        "nation": "AIN"
+       },
+       {
+        "id": "153777",
+        "name": "PEIER Killian",
+        "nation": "SUI"
+       },
+       {
+        "id": "229759",
+        "name": "KESSELI Juri",
+        "nation": "SUI"
+       },
+       {
+        "id": "149215",
+        "name": "SATO Yukiya",
+        "nation": "JPN"
+       },
+       {
+        "id": "221231",
+        "name": "SIEBER Marius",
+        "nation": "SUI"
+       },
+       {
+        "id": "111930",
+        "name": "ZOGRAFSKI Vladimir",
+        "nation": "BUL"
+       },
+       {
+        "id": "73232",
+        "name": "ZYLA Piotr",
+        "nation": "POL"
+       },
+       {
+        "id": "166436",
+        "name": "HOFFMANN Felix",
+        "nation": "GER"
+       },
+       {
+        "id": "99976",
+        "name": "PASCHKE Pius",
+        "nation": "GER"
+       },
+       {
+        "id": "212624",
+        "name": "VALTO Kasperi",
+        "nation": "FIN"
+       },
+       {
+        "id": "237825",
+        "name": "NAKAMURA Yuto",
+        "nation": "JPN"
+       },
+       {
+        "id": "147549",
+        "name": "FORFANG Johann Andre",
+        "nation": "NOR"
+       },
+       {
+        "id": "209633",
+        "name": "ORTNER Maximilian",
+        "nation": "AUT"
+       },
+       {
+        "id": "239926",
+        "name": "MIZERNYKH Ilya",
+        "nation": "KAZ"
+       },
+       {
+        "id": "213180",
+        "name": "VASSILYEV Danil",
+        "nation": "KAZ"
+       },
+       {
+        "id": "229566",
+        "name": "EMBACHER Stephan",
+        "nation": "AUT"
+       },
+       {
+        "id": "162711",
+        "name": "LANISEK Anze",
+        "nation": "SLO"
+       },
+       {
+        "id": "181027",
+        "name": "AIGRO Artti",
+        "nation": "EST"
+       },
+       {
+        "id": "196090",
+        "name": "RAIMUND Philipp",
+        "nation": "GER"
+       },
+       {
+        "id": "182547",
+        "name": "AALTO Antti",
+        "nation": "FIN"
+       },
+       {
+        "id": "104161",
+        "name": "KOUDELKA Roman",
+        "nation": "CZE"
+       },
+       {
+        "id": "180709",
+        "name": "GRANERUD Halvor Egner",
+        "nation": "NOR"
+       },
+       {
+        "id": "173399",
+        "name": "BICKNER Kevin",
+        "nation": "USA"
+       },
+       {
+        "id": "274961",
+        "name": "VANWIEREN Tarik",
+        "nation": "CAN"
+       },
+       {
+        "id": "274243",
+        "name": "FRANTZ Tate",
+        "nation": "USA"
+       },
+       {
+        "id": "212387",
+        "name": "FOUBERT Valentin",
+        "nation": "FRA"
+       },
+       {
+        "id": "182407",
+        "name": "WASEK Pawel",
+        "nation": "POL"
+       },
+       {
+        "id": "188590",
+        "name": "ZAJC Timi",
+        "nation": "SLO"
+       },
+       {
+        "id": "197640",
+        "name": "HOERL Jan",
+        "nation": "AUT"
+       },
+       {
+        "id": "160506",
+        "name": "NAKAMURA Naoki",
+        "nation": "JPN"
+       },
+       {
+        "id": "204073",
+        "name": "ZIMMERMANN Raffael",
+        "nation": "AUT"
+       },
+       {
+        "id": "219184",
+        "name": "SUNDAL Kristoffer Eriksen",
+        "nation": "NOR"
+       },
+       {
+        "id": "253455",
+        "name": "LANGMO Isak Andreas",
+        "nation": "NOR"
+       },
+       {
+        "id": "188723",
+        "name": "ROTH Luca",
+        "nation": "GER"
+       },
+       {
+        "id": "186516",
+        "name": "PREVC Domen",
+        "nation": "SLO"
+       },
+       {
+        "id": "182595",
+        "name": "HAUSWIRTH Sandro",
+        "nation": "SUI"
+       },
+       {
+        "id": "124118",
+        "name": "DESCHWANDEN Gregor",
+        "nation": "SUI"
+       },
+       {
+        "id": "155620",
+        "name": "KOBAYASHI Ryoyu",
+        "nation": "JPN"
+       },
+       {
+        "id": "196759",
+        "name": "TSCHOFENIG Daniel",
+        "nation": "AUT"
+       },
+       {
+        "id": "128447",
+        "name": "AIGNER Clemens",
+        "nation": "AUT"
+       },
+       {
+        "id": "239625",
+        "name": "TOMASIAK Kacper",
+        "nation": "POL"
+       },
+       {
+        "id": "194909",
+        "name": "NIKAIDO Ren",
+        "nation": "JPN"
+       },
+       {
+        "id": "174872",
+        "name": "LINDVIK Marius",
+        "nation": "NOR"
+       }
+      ]
+     }
     },
     {
      "id": "p63028-2026-12-20-W",
@@ -4777,7 +5237,8 @@
      "279099",
      "73232",
      "973",
-     "99976"
+     "99976",
+     "bk-nazarov-mikhail"
     ]
    }
   },
