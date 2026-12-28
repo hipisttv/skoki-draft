@@ -15112,6 +15112,28 @@
    "wcRank": null,
    "coc": 0,
    "gp": 0
+  },
+  {
+   "id": "bk-klimov-evgenii",
+   "name": "KLIMOV Evgenii",
+   "nation": "AIN",
+   "gender": "M",
+   "born": null,
+   "wc": 0,
+   "wcRank": null,
+   "coc": 0,
+   "gp": 0
+  },
+  {
+   "id": "bk-mankov-ilya",
+   "name": "MANKOV Ilya",
+   "nation": "AIN",
+   "gender": "M",
+   "born": null,
+   "wc": 0,
+   "wcRank": null,
+   "coc": 0,
+   "gp": 0
   }
  ]
 }
