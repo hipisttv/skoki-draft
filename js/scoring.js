@@ -221,8 +221,9 @@ export function lineupFor(state, weekends, weekendId, pid, teamIds, athletesById
     const l = lineups[weekends[i].id]?.[pid];
     if (l) {
       const starters = l.starters.filter((id) => teamIds.includes(id));
-      // kapitan przechodzi tylko, jeśli ustawiono go na ten konkretny weekend
-      return { starters, captain: i === idx ? l.captain : null, inherited: i !== idx };
+      // kapitan przechodzi na kolejne weekendy razem ze składem, aż gracz go zmieni albo zdejmie
+      const captain = starters.includes(l.captain) ? l.captain : null;
+      return { starters, captain, inherited: i !== idx };
     }
   }
   return { ...defaultLineup(teamIds, athletesById), inherited: true };

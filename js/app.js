@@ -559,7 +559,7 @@ function nextWeekendHero() {
     const outs = l.starters.filter((id) => notStarting(w, id));
     const todo = [
       ...outs.map((id) => `<span class="todo warn">${icon('info')}${esc(prettyName(athInfo(id).name).last)} nie startuje — wstaw rezerwowego${l.captain === id ? ' i zmień kapitana' : ''}</span>`),
-      capName ? `<span class="todo ok">${icon('check')}Kapitan: ${esc(capName.last)}</span>` : `<span class="todo warn">${icon('info')}Wybierz kapitana</span>`,
+      capName ? `<span class="todo ok">${icon('check')}Kapitan: ${esc(capName.last)}${l.inherited ? ' (z poprzedniego weekendu)' : ''}</span>` : `<span class="todo warn">${icon('info')}Wybierz kapitana</span>`,
       ur ? `<span class="todo ok">${icon('star')}×${TRIPLE}: ${raceLabel(ur)}, ${esc(ur.place)}</span>` : `<span class="todo">${icon('star')}Mnożnik ×${TRIPLE} dostępny</span>`,
     ].join('');
     // otwarte aż do blokady (minuta przed kwalifikacjami mężczyzn) – także gdy weekend już trwa (np. kwalifikacje kobiet)
@@ -3511,10 +3511,10 @@ function zasady() {
         'Punkty zdobywają tylko zawodnicy ze składu — rezerwowi nie. Przed każdym weekendem możesz wstawić rezerwowego za zawodnika tej samej płci.',
       ]))}
       ${sec('Kapitan', 'star', li([
-        'Przed każdym weekendem wybierasz <b>kapitana</b> spośród zawodników w składzie.',
+        'Wybierasz <b>kapitana</b> spośród zawodników w składzie. Zostaje nim <b>także w kolejnych weekendach</b>, dopóki go nie zmienisz — tak samo jak skład.',
         'Kapitan zdobywa <b>×2</b> punkty za wszystko w danym weekendzie.',
         `<b>Kara −${c.penalty} pkt</b>, gdy kapitan skończy konkurs poza czołową 30 — także gdy odpadnie w kwalifikacjach lub nie wystartuje. Dotyczy konkursów jego płci (PŚ i MŚ), nie kwalifikacji.`,
-        'Kapitana nie można zmienić w trakcie weekendu; w każdym weekendzie może być inny.',
+        'Kapitana nie można zmienić w trakcie weekendu; przed każdym kolejnym możesz wybrać innego.',
       ]))}
       ${sec(`Mnożnik ×${TRIPLE}`, 'star', li([
         `<b>Raz w sezonie</b> wybierasz jeden konkurs, w którym wszystkie punkty Twojej drużyny są mnożone <b>×${TRIPLE}</b> (razem z kapitanem i karą).`,
@@ -3524,7 +3524,7 @@ function zasady() {
       ${sec('Terminy', 'clock', li([
         'Skład i kapitan blokują się <b>osobno dla każdej płci</b>: kobieta w składzie (i kapitan-kobieta) <b>minutę przed pierwszym startem kobiet</b> w weekendzie, mężczyźni <b>minutę przed pierwszym startem mężczyzn</b> (od weekendu 27–29.11.2026; wcześniej wszystko razem przed kwalifikacjami mężczyzn) (godzina z FIS; dopóki FIS jej nie poda — o północy przed pierwszym dniem).',
         'Weekend to zawody mężczyzn i kobiet rozgrywane w tych samych dniach (np. Ruka + Hinzenbach).',
-        'Mistrzostwa Świata trwają dwa weekendy — to dwie osobne rundy z osobnym kapitanem.',
+        'Mistrzostwa Świata trwają dwa weekendy — to dwie osobne rundy, w każdej możesz mieć innego kapitana.',
       ]))}
     </div>
     <div class="stack">

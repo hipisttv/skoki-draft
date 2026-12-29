@@ -98,7 +98,7 @@ każdy może też zmienić swoje hasło w menu pod swoim loginem.
 - **Kwalifikacje:** nie ma punktów za miejsce – liczy się tylko zwycięstwo w kwalifikacjach (+5) i rekord skoczni (+15).
 - **Bonusy** (sumują się z punktami za miejsce): najdłuższy skok konkursu +10 (tylko konkurs główny, wszystkie serie,
   remis = obaj), rekord skoczni +15.
-- **Kapitan** ×2 za wszystko w danym weekendzie. Wybierany przed weekendem, nie można go zmienić w trakcie.
+- **Kapitan** ×2 za wszystko w danym weekendzie. Zostaje na kolejne weekendy, dopóki gracz go nie zmieni; nie można go zmienić w trakcie weekendu.
 - **Kara −20 pkt**, gdy kapitan skończy konkurs PŚ lub MŚ (swojej płci) poza czołową 30 – także gdy odpadnie w kwalifikacjach
   lub nie wystartuje.
 - **Mnożnik ×3 raz w sezonie:** każdy wybiera jeden konkurs PŚ (nie kwalifikacje i nie MŚ) i wszystkie punkty jego drużyny w tym
