@@ -1,6 +1,6 @@
 {
  "season": 2027,
- "updated": "2026-12-29T13:01:35+00:00",
+ "updated": "2026-12-29T18:16:02+00:00",
  "events": [
   {
    "id": "63024",
@@ -6684,7 +6684,8 @@
         "nation": "NOR"
        }
       ]
-     }
+     },
+     "hasResults": true
     }
    ],
    "startlist": {
