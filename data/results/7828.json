@@ -1,9 +1,9 @@
 {
  "raceId": "7828",
  "date": "2026-12-28",
- "final": false,
+ "final": true,
  "source": "berkutschi",
- "fetched": "2026-12-28T18:01:45+00:00",
+ "fetched": "2026-12-30T00:01:44+00:00",
  "hillRecord": null,
  "recordBreakers": [],
  "results": [
