@@ -1,6 +1,6 @@
 {
  "season": 2027,
- "updated": "2026-12-31T12:46:11+00:00",
+ "updated": "2026-12-31T13:01:35+00:00",
  "events": [
   {
    "id": "63024",
@@ -7027,7 +7027,162 @@
      "category": "WC",
      "gender": "W",
      "team": false,
-     "cancelled": false
+     "cancelled": false,
+     "startlist": {
+      "kind": "Start List 1st Round",
+      "list": [
+       {
+        "id": "226380",
+        "name": "WIEGELE Hannah",
+        "nation": "AUT"
+       },
+       {
+        "id": "251757",
+        "name": "BODLAJ Taja",
+        "nation": "SLO"
+       },
+       {
+        "id": "189072",
+        "name": "FETTNER Lisa",
+        "nation": "AUT"
+       },
+       {
+        "id": "174083",
+        "name": "MARUYAMA Nozomi",
+        "nation": "JPN"
+       },
+       {
+        "id": "234928",
+        "name": "HANSEN Gyda Westvold",
+        "nation": "NOR"
+       },
+       {
+        "id": "185807",
+        "name": "VODAN Nika",
+        "nation": "SLO"
+       },
+       {
+        "id": "223150",
+        "name": "TRAASERUD Heidi Dyhre",
+        "nation": "NOR"
+       },
+       {
+        "id": "180411",
+        "name": "STROEM Anna Odine",
+        "nation": "NOR"
+       },
+       {
+        "id": "261708",
+        "name": "MATTILA Sofia",
+        "nation": "FIN"
+       },
+       {
+        "id": "188722",
+        "name": "PAGNIER Josephine",
+        "nation": "FRA"
+       },
+       {
+        "id": "134975",
+        "name": "ITO Yuki",
+        "nation": "JPN"
+       },
+       {
+        "id": "270906",
+        "name": "MIDTSKOGEN Ingvild Synnoeve",
+        "nation": "NOR"
+       },
+       {
+        "id": "253136",
+        "name": "SATO Yuzuki",
+        "nation": "JPN"
+       },
+       {
+        "id": "196441",
+        "name": "FREITAG Selina",
+        "nation": "GER"
+       },
+       {
+        "id": "261055",
+        "name": "KAPUSTIKOVA Kira Maria",
+        "nation": "SVK"
+       },
+       {
+        "id": "245487",
+        "name": "LOUTITT Alexandria",
+        "nation": "CAN"
+       },
+       {
+        "id": "227480",
+        "name": "ARNET Sina",
+        "nation": "SUI"
+       },
+       {
+        "id": "227274",
+        "name": "KVANDAL Eirin Maria",
+        "nation": "NOR"
+       },
+       {
+        "id": "120490",
+        "name": "GERAGHTY-MOATS Tara",
+        "nation": "USA"
+       },
+       {
+        "id": "262120",
+        "name": "SCHARFENBERG Anna-Fay",
+        "nation": "GER"
+       },
+       {
+        "id": "159620",
+        "name": "SETO Yuka",
+        "nation": "JPN"
+       },
+       {
+        "id": "183861",
+        "name": "REISCH Agnes",
+        "nation": "GER"
+       },
+       {
+        "id": "173114",
+        "name": "GOERLICH Luisa",
+        "nation": "GER"
+       },
+       {
+        "id": "201394",
+        "name": "WESTMAN Frida",
+        "nation": "SWE"
+       },
+       {
+        "id": "258828",
+        "name": "JOHNSON Josie",
+        "nation": "USA"
+       },
+       {
+        "id": "237730",
+        "name": "ZENG Ping",
+        "nation": "CHN"
+       },
+       {
+        "id": "190207",
+        "name": "TWARDOSZ Anna",
+        "nation": "POL"
+       },
+       {
+        "id": "203125",
+        "name": "STRATE Abigail",
+        "nation": "CAN"
+       },
+       {
+        "id": "254748",
+        "name": "KOVACIC Maja",
+        "nation": "SLO"
+       },
+       {
+        "id": "222153",
+        "name": "PREVC Nika",
+        "nation": "SLO"
+       }
+      ]
+     }
     },
     {
      "id": "7832",
