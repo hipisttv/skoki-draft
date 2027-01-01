@@ -1,6 +1,6 @@
 {
  "season": 2027,
- "updated": "2026-12-31T17:01:24+00:00",
+ "updated": "2027-01-01T13:31:20+00:00",
  "events": [
   {
    "id": "63024",
@@ -7516,7 +7516,262 @@
      "category": "WC",
      "gender": "M",
      "team": false,
-     "cancelled": false
+     "cancelled": false,
+     "startlist": {
+      "kind": "Start List 1st Round",
+      "list": [
+       {
+        "id": "173399",
+        "name": "BICKNER Kevin",
+        "nation": "USA"
+       },
+       {
+        "id": "219184",
+        "name": "SUNDAL Kristoffer Eriksen",
+        "nation": "NOR"
+       },
+       {
+        "id": "182547",
+        "name": "AALTO Antti",
+        "nation": "FIN"
+       },
+       {
+        "id": "274243",
+        "name": "FRANTZ Tate",
+        "nation": "USA"
+       },
+       {
+        "id": "99976",
+        "name": "PASCHKE Pius",
+        "nation": "GER"
+       },
+       {
+        "id": "162711",
+        "name": "LANISEK Anze",
+        "nation": "SLO"
+       },
+       {
+        "id": "174244",
+        "name": "WELLINGER Andreas",
+        "nation": "GER"
+       },
+       {
+        "id": "147549",
+        "name": "FORFANG Johann Andre",
+        "nation": "NOR"
+       },
+       {
+        "id": "239041",
+        "name": "KAPUSTIK Hektor",
+        "nation": "SVK"
+       },
+       {
+        "id": "188590",
+        "name": "ZAJC Timi",
+        "nation": "SLO"
+       },
+       {
+        "id": "201761",
+        "name": "OBLAK Rok",
+        "nation": "SLO"
+       },
+       {
+        "id": "128621",
+        "name": "GEIGER Karl",
+        "nation": "GER"
+       },
+       {
+        "id": "196090",
+        "name": "RAIMUND Philipp",
+        "nation": "GER"
+       },
+       {
+        "id": "124118",
+        "name": "DESCHWANDEN Gregor",
+        "nation": "SUI"
+       },
+       {
+        "id": "238368",
+        "name": "VAGUL Kaimar",
+        "nation": "EST"
+       },
+       {
+        "id": "204078",
+        "name": "MASLE Rok",
+        "nation": "SLO"
+       },
+       {
+        "id": "280175",
+        "name": "LOHER Henry",
+        "nation": "USA"
+       },
+       {
+        "id": "149215",
+        "name": "SATO Yukiya",
+        "nation": "JPN"
+       },
+       {
+        "id": "265203",
+        "name": "DEIMEL Lasse",
+        "nation": "GER"
+       },
+       {
+        "id": "111930",
+        "name": "ZOGRAFSKI Vladimir",
+        "nation": "BUL"
+       },
+       {
+        "id": "188723",
+        "name": "ROTH Luca",
+        "nation": "GER"
+       },
+       {
+        "id": "197640",
+        "name": "HOERL Jan",
+        "nation": "AUT"
+       },
+       {
+        "id": "221383",
+        "name": "STEINBERGER Jakob",
+        "nation": "AUT"
+       },
+       {
+        "id": "204073",
+        "name": "ZIMMERMANN Raffael",
+        "nation": "AUT"
+       },
+       {
+        "id": "221584",
+        "name": "FAISST Jannik",
+        "nation": "GER"
+       },
+       {
+        "id": "180709",
+        "name": "GRANERUD Halvor Egner",
+        "nation": "NOR"
+       },
+       {
+        "id": "204197",
+        "name": "IMHOF Remo",
+        "nation": "SUI"
+       },
+       {
+        "id": "128447",
+        "name": "AIGNER Clemens",
+        "nation": "AUT"
+       },
+       {
+        "id": "213180",
+        "name": "VASSILYEV Danil",
+        "nation": "KAZ"
+       },
+       {
+        "id": "212387",
+        "name": "FOUBERT Valentin",
+        "nation": "FRA"
+       },
+       {
+        "id": "153777",
+        "name": "PEIER Killian",
+        "nation": "SUI"
+       },
+       {
+        "id": "182407",
+        "name": "WASEK Pawel",
+        "nation": "POL"
+       },
+       {
+        "id": "104161",
+        "name": "KOUDELKA Roman",
+        "nation": "CZE"
+       },
+       {
+        "id": "261496",
+        "name": "COLBY Jason",
+        "nation": "USA"
+       },
+       {
+        "id": "181027",
+        "name": "AIGRO Artti",
+        "nation": "EST"
+       },
+       {
+        "id": "209633",
+        "name": "ORTNER Maximilian",
+        "nation": "AUT"
+       },
+       {
+        "id": "212624",
+        "name": "VALTO Kasperi",
+        "nation": "FIN"
+       },
+       {
+        "id": "155620",
+        "name": "KOBAYASHI Ryoyu",
+        "nation": "JPN"
+       },
+       {
+        "id": "166436",
+        "name": "HOFFMANN Felix",
+        "nation": "GER"
+       },
+       {
+        "id": "239625",
+        "name": "TOMASIAK Kacper",
+        "nation": "POL"
+       },
+       {
+        "id": "182595",
+        "name": "HAUSWIRTH Sandro",
+        "nation": "SUI"
+       },
+       {
+        "id": "194909",
+        "name": "NIKAIDO Ren",
+        "nation": "JPN"
+       },
+       {
+        "id": "118113",
+        "name": "KOT Maciej",
+        "nation": "POL"
+       },
+       {
+        "id": "174872",
+        "name": "LINDVIK Marius",
+        "nation": "NOR"
+       },
+       {
+        "id": "160506",
+        "name": "NAKAMURA Naoki",
+        "nation": "JPN"
+       },
+       {
+        "id": "229566",
+        "name": "EMBACHER Stephan",
+        "nation": "AUT"
+       },
+       {
+        "id": "227859",
+        "name": "GUNDERSRUD Adrian Thon",
+        "nation": "NOR"
+       },
+       {
+        "id": "196759",
+        "name": "TSCHOFENIG Daniel",
+        "nation": "AUT"
+       },
+       {
+        "id": "229759",
+        "name": "KESSELI Juri",
+        "nation": "SUI"
+       },
+       {
+        "id": "186516",
+        "name": "PREVC Domen",
+        "nation": "SLO"
+       }
+      ]
+     }
     }
    ],
    "startlist": {
