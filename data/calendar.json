@@ -1,6 +1,6 @@
 {
  "season": 2027,
- "updated": "2027-01-01T15:01:19+00:00",
+ "updated": "2027-01-01T17:31:15+00:00",
  "events": [
   {
    "id": "63024",
@@ -7771,7 +7771,8 @@
         "nation": "SLO"
        }
       ]
-     }
+     },
+     "hasResults": true
     }
    ],
    "startlist": {
