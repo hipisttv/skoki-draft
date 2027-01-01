@@ -1,6 +1,6 @@
 {
  "season": 2027,
- "updated": "2027-01-01T17:31:15+00:00",
+ "updated": "2027-01-01T18:15:59+00:00",
  "events": [
   {
    "id": "63024",
@@ -8127,7 +8127,322 @@
      "category": "QUA",
      "gender": "M",
      "team": false,
-     "cancelled": false
+     "cancelled": false,
+     "startlist": {
+      "kind": "Start List Qualification",
+      "list": [
+       {
+        "id": "212524",
+        "name": "SMID Julijan",
+        "nation": "AUT"
+       },
+       {
+        "id": "229736",
+        "name": "HAAGEN Lukas",
+        "nation": "AUT"
+       },
+       {
+        "id": "196784",
+        "name": "SCHUSTER Jonas",
+        "nation": "AUT"
+       },
+       {
+        "id": "131524",
+        "name": "KALINICHENKO Vitaliy",
+        "nation": "UKR"
+       },
+       {
+        "id": "bk-klimov-evgenii",
+        "name": "KLIMOV Evgenii",
+        "nation": "AIN"
+       },
+       {
+        "id": "239041",
+        "name": "KAPUSTIK Hektor",
+        "nation": "SVK"
+       },
+       {
+        "id": "bk-sadreev-danil",
+        "name": "SADREEV Danil",
+        "nation": "AIN"
+       },
+       {
+        "id": "252513",
+        "name": "NAZARENKO Svyatoslav",
+        "nation": "KAZ"
+       },
+       {
+        "id": "bk-nazarov-mikhail",
+        "name": "NAZAROV Mikhail",
+        "nation": "AIN"
+       },
+       {
+        "id": "73232",
+        "name": "ZYLA Piotr",
+        "nation": "POL"
+       },
+       {
+        "id": "bk-mankov-ilya",
+        "name": "MANKOV Ilya",
+        "nation": "AIN"
+       },
+       {
+        "id": "236223",
+        "name": "STRAND Soelve Jokerud",
+        "nation": "NOR"
+       },
+       {
+        "id": "bk-bazhenov-aleksandr",
+        "name": "BAZHENOV Aleksandr",
+        "nation": "AIN"
+       },
+       {
+        "id": "204078",
+        "name": "MASLE Rok",
+        "nation": "SLO"
+       },
+       {
+        "id": "118113",
+        "name": "KOT Maciej",
+        "nation": "POL"
+       },
+       {
+        "id": "229687",
+        "name": "JONIAK Klemens",
+        "nation": "POL"
+       },
+       {
+        "id": "229759",
+        "name": "KESSELI Juri",
+        "nation": "SUI"
+       },
+       {
+        "id": "227859",
+        "name": "GUNDERSRUD Adrian Thon",
+        "nation": "NOR"
+       },
+       {
+        "id": "212624",
+        "name": "VALTO Kasperi",
+        "nation": "FIN"
+       },
+       {
+        "id": "237825",
+        "name": "NAKAMURA Yuto",
+        "nation": "JPN"
+       },
+       {
+        "id": "128621",
+        "name": "GEIGER Karl",
+        "nation": "GER"
+       },
+       {
+        "id": "265203",
+        "name": "DEIMEL Lasse",
+        "nation": "GER"
+       },
+       {
+        "id": "201761",
+        "name": "OBLAK Rok",
+        "nation": "SLO"
+       },
+       {
+        "id": "153777",
+        "name": "PEIER Killian",
+        "nation": "SUI"
+       },
+       {
+        "id": "238368",
+        "name": "VAGUL Kaimar",
+        "nation": "EST"
+       },
+       {
+        "id": "213180",
+        "name": "VASSILYEV Danil",
+        "nation": "KAZ"
+       },
+       {
+        "id": "111930",
+        "name": "ZOGRAFSKI Vladimir",
+        "nation": "BUL"
+       },
+       {
+        "id": "280175",
+        "name": "LOHER Henry",
+        "nation": "USA"
+       },
+       {
+        "id": "128286",
+        "name": "KRAFT Stefan",
+        "nation": "AUT"
+       },
+       {
+        "id": "274243",
+        "name": "FRANTZ Tate",
+        "nation": "USA"
+       },
+       {
+        "id": "173399",
+        "name": "BICKNER Kevin",
+        "nation": "USA"
+       },
+       {
+        "id": "147549",
+        "name": "FORFANG Johann Andre",
+        "nation": "NOR"
+       },
+       {
+        "id": "188590",
+        "name": "ZAJC Timi",
+        "nation": "SLO"
+       },
+       {
+        "id": "188723",
+        "name": "ROTH Luca",
+        "nation": "GER"
+       },
+       {
+        "id": "221383",
+        "name": "STEINBERGER Jakob",
+        "nation": "AUT"
+       },
+       {
+        "id": "149215",
+        "name": "SATO Yukiya",
+        "nation": "JPN"
+       },
+       {
+        "id": "261496",
+        "name": "COLBY Jason",
+        "nation": "USA"
+       },
+       {
+        "id": "182407",
+        "name": "WASEK Pawel",
+        "nation": "POL"
+       },
+       {
+        "id": "104161",
+        "name": "KOUDELKA Roman",
+        "nation": "CZE"
+       },
+       {
+        "id": "182547",
+        "name": "AALTO Antti",
+        "nation": "FIN"
+       },
+       {
+        "id": "212387",
+        "name": "FOUBERT Valentin",
+        "nation": "FRA"
+       },
+       {
+        "id": "174244",
+        "name": "WELLINGER Andreas",
+        "nation": "GER"
+       },
+       {
+        "id": "196090",
+        "name": "RAIMUND Philipp",
+        "nation": "GER"
+       },
+       {
+        "id": "204197",
+        "name": "IMHOF Remo",
+        "nation": "SUI"
+       },
+       {
+        "id": "181027",
+        "name": "AIGRO Artti",
+        "nation": "EST"
+       },
+       {
+        "id": "180709",
+        "name": "GRANERUD Halvor Egner",
+        "nation": "NOR"
+       },
+       {
+        "id": "186516",
+        "name": "PREVC Domen",
+        "nation": "SLO"
+       },
+       {
+        "id": "160506",
+        "name": "NAKAMURA Naoki",
+        "nation": "JPN"
+       },
+       {
+        "id": "182595",
+        "name": "HAUSWIRTH Sandro",
+        "nation": "SUI"
+       },
+       {
+        "id": "239625",
+        "name": "TOMASIAK Kacper",
+        "nation": "POL"
+       },
+       {
+        "id": "196759",
+        "name": "TSCHOFENIG Daniel",
+        "nation": "AUT"
+       },
+       {
+        "id": "219184",
+        "name": "SUNDAL Kristoffer Eriksen",
+        "nation": "NOR"
+       },
+       {
+        "id": "128447",
+        "name": "AIGNER Clemens",
+        "nation": "AUT"
+       },
+       {
+        "id": "162711",
+        "name": "LANISEK Anze",
+        "nation": "SLO"
+       },
+       {
+        "id": "124118",
+        "name": "DESCHWANDEN Gregor",
+        "nation": "SUI"
+       },
+       {
+        "id": "204073",
+        "name": "ZIMMERMANN Raffael",
+        "nation": "AUT"
+       },
+       {
+        "id": "155620",
+        "name": "KOBAYASHI Ryoyu",
+        "nation": "JPN"
+       },
+       {
+        "id": "197640",
+        "name": "HOERL Jan",
+        "nation": "AUT"
+       },
+       {
+        "id": "209633",
+        "name": "ORTNER Maximilian",
+        "nation": "AUT"
+       },
+       {
+        "id": "194909",
+        "name": "NIKAIDO Ren",
+        "nation": "JPN"
+       },
+       {
+        "id": "174872",
+        "name": "LINDVIK Marius",
+        "nation": "NOR"
+       },
+       {
+        "id": "229566",
+        "name": "EMBACHER Stephan",
+        "nation": "AUT"
+       }
+      ]
+     }
     },
     {
      "id": "7839",
@@ -8183,6 +8498,70 @@
      "264697",
      "270906",
      "97562"
+    ],
+    "M": [
+     "104161",
+     "111930",
+     "118113",
+     "124118",
+     "128286",
+     "128447",
+     "128621",
+     "131524",
+     "147549",
+     "149215",
+     "153777",
+     "155620",
+     "160506",
+     "162711",
+     "173399",
+     "174244",
+     "174872",
+     "180709",
+     "181027",
+     "182407",
+     "182547",
+     "182595",
+     "186516",
+     "188590",
+     "188723",
+     "194909",
+     "196090",
+     "196759",
+     "196784",
+     "197640",
+     "201761",
+     "204073",
+     "204078",
+     "204197",
+     "209633",
+     "212387",
+     "212524",
+     "212624",
+     "213180",
+     "219184",
+     "221383",
+     "227859",
+     "229566",
+     "229687",
+     "229736",
+     "229759",
+     "236223",
+     "237825",
+     "238368",
+     "239041",
+     "239625",
+     "252513",
+     "261496",
+     "265203",
+     "274243",
+     "280175",
+     "73232",
+     "bk-bazhenov-aleksandr",
+     "bk-klimov-evgenii",
+     "bk-mankov-ilya",
+     "bk-nazarov-mikhail",
+     "bk-sadreev-danil"
     ]
    }
   },
